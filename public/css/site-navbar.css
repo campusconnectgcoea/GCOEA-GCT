@@ -1,0 +1,375 @@
+@import url("/css/mobile-fixes.css");
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+/*Shared navbar faithfully follows the supplied original homepage navbar reference. */.g-nav-header {
+position:fixed;
+top:0;
+left:0;
+right:0;
+z-index:1000;
+background:transparent;
+padding:15px 0;
+}
+.g-nav-wrap {
+width:100%;
+max-width:1588px;
+margin:0 auto;
+padding:0 24px;
+}
+.g-nav-bar {
+position:relative;
+min-height:80px;
+padding:6px 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+background:transparent;
+border:0;
+border-radius:0;
+box-shadow:none;
+backdrop-filter:none;
+-webkit-backdrop-filter:none;
+}
+.g-nav-brand {
+display:flex;
+align-items:center;
+gap:12px;
+min-width:0;
+flex:none;
+text-decoration:none;
+justify-self:start;
+}
+.g-nav-logos {
+display:flex;
+align-items:center;
+gap:5px;
+flex:none;
+}
+.g-nav-logos img {
+display:block;
+width:59px;
+height:62px;
+object-fit:contain;
+}
+.g-nav-logos img+img {
+width:59px;
+height:62px;
+}
+.g-nav-wordmark {
+display:flex!important;
+flex-direction:column;
+gap:0!important;
+font-family:'Cinzel',serif!important;
+font-weight:700!important;
+font-size:clamp(20px,1.72vw,28px)!important;
+line-height:1.08!important;
+letter-spacing:.005em!important;
+color:#080b10!important;
+text-transform:uppercase!important;
+white-space:nowrap!important;
+}
+.g-nav-wordmark span {
+font-family:'Cinzel',serif!important;
+font-weight:700!important;
+}
+.g-nav-links {
+display:flex;
+align-items:center;
+justify-content:center;
+gap:clamp(12px,2.15vw,42px);
+padding:0 27px;
+min-height:65px;
+margin-left:auto;
+border:1px solid rgba(255,255,255,.56);
+border-radius:21px;
+background:rgba(255,255,255,.58);
+box-shadow:inset 0 1px 2px rgba(255,255,255,.65);
+}
+.g-nav-links a {
+display:inline-flex;
+align-items:center;
+padding:10px 2px;
+border-radius:8px;
+font-family:Inter,sans-serif;
+font-weight:650;
+font-size:clamp(13px,.98vw,19px);
+color:#52657a;
+text-decoration:none;
+white-space:nowrap;
+transition:color .2s ease,transform .2s ease;
+}
+.g-nav-links a:hover {
+color:#102b43;
+transform:translateY(-1px);
+}
+.g-nav-actions {
+display:flex;
+align-items:center;
+justify-content:flex-end;
+gap:10px;
+min-width:0;
+}
+.g-nav-recruitment {
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:18px;
+min-width:224px;
+min-height:67px;
+padding:0 26px;
+border-radius:19px;
+background:linear-gradient(110deg,#ff2854,#ff533d);
+box-shadow:0 9px 22px rgba(244,58,75,.18);
+color:#fff!important;
+text-decoration:none;
+font-family:Inter,sans-serif;
+font-size:19px;
+font-weight:750;
+white-space:nowrap;
+transition:transform .2s ease,box-shadow .2s ease;
+}
+.g-nav-recruitment span {
+font-size:26px;
+line-height:1;
+font-weight:400;
+}
+.g-nav-recruitment:hover {
+transform:translateY(-2px);
+box-shadow:0 13px 27px rgba(244,58,75,.25);
+}
+.g-nav-menu {
+display:none;
+place-items:center;
+width:44px;
+height:44px;
+border-radius:13px;
+border:1px solid rgba(148,163,184,.35);
+background:#fff;
+color:#172033;
+font-size:20px;
+cursor:pointer;
+}
+@media(max-width:1250px) {
+  .g-nav-bar {
+gap:12px;
+padding:6px 14px;
+  }
+  .g-nav-logos img {
+width:49px;
+height:54px
+  }
+  .g-nav-logos img+img {
+width:49px;
+height:54px
+  }
+  .g-nav-wordmark {
+font-size:21px!important
+  }
+  .g-nav-links {
+gap:16px;
+padding:0 18px
+  }
+  .g-nav-links a {
+font-size:14px
+  }
+  .g-nav-recruitment {
+min-width:170px;
+min-height:58px;
+font-size:16px;
+gap:12px
+  }
+}
+@media(max-width:920px) {
+  .g-nav-header {
+padding:10px 0
+  }
+  .g-nav-wrap {
+padding:0 12px
+  }
+  .g-nav-bar {
+min-height:68px;
+display:flex;
+justify-content:space-between;
+padding:5px 12px;
+gap:10px
+  }
+  .g-nav-logos img {
+width:42px;
+height:45px
+  }
+  .g-nav-logos img+img {
+width:42px;
+height:45px
+  }
+  .g-nav-wordmark {
+font-size:17px!important
+  }
+  .g-nav-actions {
+gap:8px
+  }
+  .g-nav-recruitment {
+min-width:0;
+min-height:45px;
+padding:0 13px;
+border-radius:13px;
+font-size:13px;
+gap:8px
+  }
+  .g-nav-recruitment span {
+font-size:19px
+  }
+  .g-nav-menu {
+display:grid;
+width:42px;
+height:42px
+  }
+  .g-nav-links {
+display:none;
+position:absolute;
+top:calc(100% + 8px);
+left:12px;
+right:12px;
+flex-direction:column;
+align-items:stretch;
+gap:2px;
+padding:10px;
+min-height:0;
+background:rgba(255,255,255,.98);
+border:1px solid rgba(15,45,70,.09);
+box-shadow:0 18px 45px rgba(11,42,74,.16);
+border-radius:18px
+  }
+  .g-nav-links.o {
+display:flex
+  }
+  .g-nav-links a {
+padding:13px 14px;
+font-size:14px
+  }
+  .g-nav-links a:hover {
+background:rgba(15,157,138,.09)
+  }
+}
+@media(max-width:480px) {
+  .g-nav-wrap {
+padding:0 8px
+  }
+  .g-nav-bar {
+padding:5px 8px;
+gap:5px;
+border-radius:20px
+  }
+  .g-nav-brand {
+gap:5px
+  }
+  .g-nav-logos {
+gap:1px
+  }
+  .g-nav-logos img {
+width:34px;
+height:38px
+  }
+  .g-nav-logos img+img {
+width:34px;
+height:38px
+  }
+  .g-nav-wordmark {
+font-size:13px!important
+  }
+  .g-nav-recruitment {
+min-height:40px;
+padding:0 9px;
+font-size:11px;
+gap:5px
+  }
+  .g-nav-recruitment span {
+font-size:16px
+  }
+  .g-nav-menu {
+width:38px;
+height:38px
+  }
+}
+/*Animated gradient is limited to the GYMKHANA line of the shared wordmark. */.g-nav-wordmark .g-nav-gymkhana {
+background:linear-gradient(100deg,#111827 0%,#b8860b 22%,#e7c65b 38%,#164e8a 56%,#111827 74%,#b8860b 100%);
+background-size:240% 100%;
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent!important;
+animation:gymkhanaWordmarkFlow 6s ease-in-out infinite;
+}
+@keyframes gymkhanaWordmarkFlow {
+  0%,100% {
+background-position:0% 50%
+  }
+  50% {
+background-position:100% 50%
+  }
+}
+/*Only the KCT page needs a white GCoEA navbar wordmark on its dark hero background. */.kct-body .g-nav-header.g-nav-inner .g-nav-wordmark > span:first-child {
+color:#fff!important;
+-webkit-text-fill-color:#fff!important;
+text-shadow:0 2px 9px rgba(0,0,0,.72);
+}
+.g-nav-spacer {
+display:block;
+width:100%;
+height:110px;
+flex:none;
+}
+@media(max-width:920px) {
+  .g-nav-spacer {
+height:88px;
+  }
+}
+/*KCT-only glassmorphism navbar. The KCT route hides all navigation links and menu controls. */.g-nav-header.g-nav-kct .g-nav-bar {
+background:rgba(10,16,27,.42);
+border:1px solid rgba(255,255,255,.20);
+border-radius:22px;
+box-shadow:0 10px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.16);
+-webkit-backdrop-filter:blur(18px) saturate(155%);
+backdrop-filter:blur(18px) saturate(155%);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .g-nav-header.g-nav-kct .g-nav-bar {
+background:rgba(10,16,27,.88);
+  }
+}
+/*Final shared-navbar refinement: slightly shorter navigation and a smaller GCOEA wordmark line. */.g-nav-header {
+padding:10px 0;
+}
+.g-nav-bar {
+min-height:70px;
+}
+.g-nav-links {
+min-height:58px;
+}
+.g-nav-recruitment {
+min-height:60px;
+}
+.g-nav-wordmark > span:first-child {
+font-size:.82em!important;
+line-height:1.05!important;
+}
+.g-nav-spacer {
+height:100px;
+}
+@media(max-width:920px) {
+  .g-nav-header {
+padding:8px 0;
+  }
+  .g-nav-bar {
+min-height:62px;
+  }
+  .g-nav-spacer {
+height:82px;
+  }
+}
+@media(max-width:480px) {
+  .g-nav-bar {
+min-height:58px;
+  }
+  .g-nav-spacer {
+height:76px;
+  }
+}

@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore Gymkhana | GCoEAGymkhana</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/fx.css">
+  <link rel="stylesheet" href="/css/homepage.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="/js/icons.js" defer></script>
+  <script src="/js/fx.js" defer></script>
+  <style>
+    /* =========================================================
+   FACULTY COUNCIL — PREMIUM LEADERSHIP TREE
+========================================================= */
+    .faculty-council-section {
+      position: relative;
+      width: min(1220px, 94%);
+      margin: 0 auto 78px;
+      padding: 78px 24px 88px;
+      overflow: hidden;
+      isolation: isolate;
+      border-radius: 38px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .98), rgba(248, 250, 252, .92));
+      border: 1px solid rgba(15, 23, 42, .07);
+      box-shadow: 0 30px 90px rgba(15, 23, 42, .09)
+    }
+
+    .faculty-council-section:before {
+      content: "";
+      position: absolute;
+      inset: -35%;
+      z-index: -2;
+      background: radial-gradient(circle at 50% 30%, rgba(228, 91, 82, .12), transparent 38%), radial-gradient(circle at 15% 85%, rgba(15, 23, 42, .055), transparent 30%), radial-gradient(circle at 90% 70%, rgba(228, 91, 82, .06), transparent 28%);
+      animation: facultyAura 9s ease-in-out infinite alternate
+    }
+
+    .faculty-council-section:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent 49.9%, rgba(228, 91, 82, .035) 50%, transparent 50.1%)
+    }
+
+    .faculty-section-heading {
+      text-align: center;
+      margin-bottom: 62px
+    }
+
+    .faculty-heading-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      color: #e45b52;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: .24em;
+      margin-bottom: 16px;
+      text-transform: uppercase
+    }
+
+    .faculty-heading-line {
+      width: 42px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #e45b52)
+    }
+
+    .faculty-heading-line:last-child {
+      transform: rotate(180deg)
+    }
+
+    .faculty-section-heading h2 {
+      margin: 0;
+      color: #0f172a;
+      font-size: clamp(2.1rem, 4.5vw, 3.7rem);
+      font-weight: 900;
+      letter-spacing: -.055em
+    }
+
+    .faculty-section-heading h2 span {
+      background: linear-gradient(110deg, #e45b52, #a93832);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .faculty-section-heading p {
+      width: min(680px, 100%);
+      margin: 16px auto 0;
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.8
+    }
+
+    .faculty-tree {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center
+    }
+
+    .faculty-node {
+      animation: facultyReveal .8s both
+    }
+
+    .faculty-card {
+      position: relative;
+      width: 310px;
+      overflow: hidden;
+      border-radius: 27px;
+      background: linear-gradient(145deg, #fff, #f8fafc);
+      border: 1px solid rgba(15, 23, 42, .09);
+      box-shadow: 0 22px 65px rgba(15, 23, 42, .11), 0 4px 18px rgba(15, 23, 42, .04);
+      transition: transform .5s cubic-bezier(.16, 1, .3, 1), box-shadow .5s ease
+    }
+
+    .faculty-card:hover {
+      transform: translateY(-10px) scale(1.015);
+      box-shadow: 0 34px 85px rgba(15, 23, 42, .17), 0 10px 32px rgba(228, 91, 82, .12)
+    }
+
+    .president-node .faculty-card {
+      width: 350px
+    }
+
+    .faculty-photo-wrap {
+      position: relative;
+      width: 100%;
+      height: 285px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 30%, #fff, #e9edf2)
+    }
+
+    .president-node .faculty-photo-wrap {
+      height: 330px
+    }
+
+    .faculty-photo {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      opacity: 0;
+      transition: transform .7s cubic-bezier(.16, 1, .3, 1), opacity .35s ease
+    }
+
+    .faculty-photo[src]:not([src=""]) {
+      opacity: 1
+    }
+
+    .faculty-card:hover .faculty-photo {
+      transform: scale(1.06)
+    }
+
+    .faculty-photo-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, .98), rgba(231, 235, 240, .98));
+      transition: opacity .3s ease
+    }
+
+    .faculty-photo-placeholder:before {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 1px solid rgba(228, 91, 82, .2);
+      box-shadow: 0 0 0 20px rgba(228, 91, 82, .025), 0 0 0 40px rgba(228, 91, 82, .015);
+      animation: facultyPulse 3s ease-in-out infinite
+    }
+
+    .faculty-photo-placeholder span {
+      position: relative;
+      z-index: 1;
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e45b52, #a93832);
+      color: #fff;
+      font-size: 30px;
+      font-weight: 900;
+      box-shadow: 0 12px 30px rgba(228, 91, 82, .25)
+    }
+
+    .faculty-photo-placeholder small {
+      position: relative;
+      z-index: 1;
+      margin-top: 12px;
+      color: #94a3b8;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: .2em
+    }
+
+    .faculty-card-content {
+      padding: 22px 24px 25px;
+      text-align: center
+    }
+
+    .faculty-role {
+      display: inline-flex;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(228, 91, 82, .08);
+      color: #c94f48;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: .17em
+    }
+
+    .faculty-card-content h3 {
+      margin: 11px 0 5px;
+      color: #0f172a;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -.025em
+    }
+
+    .faculty-card-content p {
+      margin: 0;
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.6
+    }
+
+    .faculty-mail {
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      margin: 14px auto 0;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: #e45b52;
+      font-size: 13px;
+      transition: .3s
+    }
+
+    .faculty-card:hover .faculty-mail {
+      background: #e45b52;
+      color: #fff;
+      transform: rotate(-10deg) scale(1.08)
+    }
+
+    .faculty-vertical-line {
+      position: relative;
+      width: 2px;
+      height: 62px;
+      background: linear-gradient(180deg, rgba(228, 91, 82, .12), rgba(228, 91, 82, .65), rgba(228, 91, 82, .12))
+    }
+
+    .faculty-vertical-line span {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e45b52;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 6px rgba(228, 91, 82, .09), 0 0 20px rgba(228, 91, 82, .3);
+      animation: connectorPulse 2.4s infinite
+    }
+
+    .faculty-splitter {
+      position: relative;
+      width: min(820px, 82%);
+      height: 72px
+    }
+
+    .splitter-vertical {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 2px;
+      height: 36px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(228, 91, 82, .7), rgba(228, 91, 82, .25))
+    }
+
+    .splitter-horizontal {
+      position: absolute;
+      left: 18%;
+      right: 18%;
+      top: 36px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(228, 91, 82, .55), transparent)
+    }
+
+    .splitter-left,
+    .splitter-right {
+      position: absolute;
+      top: 36px;
+      width: 2px;
+      height: 36px;
+      background: linear-gradient(180deg, rgba(228, 91, 82, .55), transparent)
+    }
+
+    .splitter-left {
+      left: 18%
+    }
+
+    .splitter-right {
+      right: 18%
+    }
+
+    .faculty-lower-council {
+      width: min(1060px, 100%);
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 58px;
+      position: relative
+    }
+
+    .faculty-lower-group {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center
+    }
+
+    .faculty-group-label {
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #94a3b8;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: .22em
+    }
+
+    .faculty-group-label:before,
+    .faculty-group-label:after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(228, 91, 82, .45))
+    }
+
+    .faculty-group-label:after {
+      transform: rotate(180deg)
+    }
+
+    .faculty-lower-cards {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px
+    }
+
+    .faculty-small {
+      width: 100%
+    }
+
+    .faculty-small .faculty-photo-wrap {
+      height: 250px
+    }
+
+    .faculty-scroll-hint {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 55px
+    }
+
+    .faculty-scroll-hint span {
+      width: 50px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #cbd5e1)
+    }
+
+    .faculty-scroll-hint span:last-child {
+      transform: rotate(180deg)
+    }
+
+    .faculty-scroll-hint p {
+      margin: 0;
+      color: #94a3b8;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: .28em
+    }
+
+    @keyframes facultyReveal {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(.97)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1)
+      }
+    }
+
+    @keyframes facultyPulse {
+
+      0%,
+      100% {
+        transform: scale(.95);
+        opacity: .45
+      }
+
+      50% {
+        transform: scale(1.08);
+        opacity: .8
+      }
+    }
+
+    @keyframes connectorPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 5px rgba(228, 91, 82, .07), 0 0 12px rgba(228, 91, 82, .12)
+      }
+
+      50% {
+        box-shadow: 0 0 0 9px rgba(228, 91, 82, .08), 0 0 25px rgba(228, 91, 82, .3)
+      }
+    }
+
+    @keyframes facultyAura {
+      from {
+        transform: scale(.98) rotate(0deg)
+      }
+
+      to {
+        transform: scale(1.04) rotate(1deg)
+      }
+    }
+
+    @media(max-width:850px) {
+      .faculty-lower-council {
+        grid-template-columns: 1fr;
+        gap: 42px
+      }
+
+      .faculty-splitter {
+        width: 70%
+      }
+    }
+
+    @media(max-width:600px) {
+      .faculty-council-section {
+        width: 94%;
+        padding: 60px 10px 65px;
+        border-radius: 28px
+      }
+
+      .faculty-heading-eyebrow {
+        font-size: 8px;
+        letter-spacing: .15em
+      }
+
+      .faculty-heading-line {
+        width: 24px
+      }
+
+      .president-node .faculty-card,
+      .faculty-card {
+        width: min(330px, 94vw)
+      }
+
+      .faculty-photo-wrap,
+      .president-node .faculty-photo-wrap,
+      .faculty-small .faculty-photo-wrap {
+        height: 300px
+      }
+
+      .faculty-lower-cards {
+        grid-template-columns: 1fr
+      }
+
+      .faculty-splitter {
+        width: 78%
+      }
+
+      .splitter-horizontal {
+        left: 12%;
+        right: 12%
+      }
+
+      .splitter-left {
+        left: 12%
+      }
+
+      .splitter-right {
+        right: 12%
+      }
+    }
+
+    .tree-card {
+      width: 270px
+    }
+
+    .tree-card .faculty-photo-wrap {
+      height: 290px
+    }
+
+    .faculty-photo {
+      opacity: 1;
+      object-position: center top
+    }
+
+    .faculty-card:before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      z-index: 3;
+      background: linear-gradient(90deg, #e45b52, #f4a261, #e45b52);
+      background-size: 200% 100%;
+      animation: goldFlow 5s linear infinite
+    }
+
+    .faculty-photo-wrap:after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 45%;
+      background: linear-gradient(180deg, transparent, rgba(15, 23, 42, .28));
+      pointer-events: none
+    }
+
+    .faculty-card:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7)
+    }
+
+    .faculty-card:hover .faculty-photo-wrap:before {
+      opacity: 1
+    }
+
+    .faculty-photo-wrap:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 60%;
+      height: 100%;
+      z-index: 2;
+      background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .45), transparent);
+      transform: skewX(-18deg);
+      opacity: 0
+    }
+
+    .faculty-card:hover .faculty-photo-wrap:before {
+      animation: cardShine 1s ease
+    }
+
+    .tree-label {
+      margin: 0 0 18px
+    }
+
+    .tree-row {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      gap: 34px;
+      padding-top: 34px
+    }
+
+    .tree-child {
+      position: relative
+    }
+
+    .tree-child:before {
+      content: "";
+      position: absolute;
+      top: -34px;
+      left: 50%;
+      width: 2px;
+      height: 34px;
+      background: linear-gradient(180deg, rgba(228, 91, 82, .65), rgba(228, 91, 82, .25))
+    }
+
+    .tree-row.n2:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: calc(25% - 8px);
+      right: calc(25% - 8px);
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(228, 91, 82, .6), transparent)
+    }
+
+    .tree-row {
+      width: fit-content;
+      max-width: 100%
+    }
+
+    .tree-row.n2 .tree-child:before {
+      top: 0
+    }
+
+    .tree-row.n2 {
+      padding-top: 0
+    }
+
+    .tree-row.n2 .tree-child {
+      padding-top: 34px
+    }
+
+    .tree-row.n2 .tree-child:before {
+      height: 34px
+    }
+
+    @keyframes goldFlow {
+      to {
+        background-position: 200% 0
+      }
+    }
+
+    @keyframes cardShine {
+      to {
+        left: 140%
+      }
+    }
+
+    @media(max-width:700px) {
+      .tree-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+        padding-top: 0;
+        width: 100%
+      }
+
+      .tree-row:before,
+      .tree-child:before {
+        display: none
+      }
+
+      .tree-row.n2 .tree-child {
+        padding-top: 0
+      }
+
+      .tree-card {
+        width: min(300px, 90vw)
+      }
+    }
+
+    /* ===== PREMIUM ROYAL TREE (navy + gold) ===== */
+    .faculty-council-section {
+      background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, .16), transparent 45%), linear-gradient(165deg, #070d1a, #0f1a30 55%, #070d1a);
+      border: 1px solid rgba(212, 175, 55, .28);
+      box-shadow: 0 40px 110px rgba(7, 13, 26, .45), inset 0 0 0 1px rgba(255, 255, 255, .04)
+    }
+
+    .faculty-council-section:before {
+      background: radial-gradient(circle at 20% 15%, rgba(212, 175, 55, .14), transparent 32%), radial-gradient(circle at 85% 80%, rgba(228, 91, 82, .12), transparent 30%)
+    }
+
+    .faculty-council-section:after {
+      background: none
+    }
+
+    .faculty-heading-eyebrow {
+      color: #e6c565
+    }
+
+    .faculty-heading-line {
+      background: linear-gradient(90deg, transparent, #d4af37)
+    }
+
+    .faculty-section-heading h2 {
+      color: #fff
+    }
+
+    .faculty-section-heading h2 span {
+      background: linear-gradient(110deg, #f6e7a8, #d4af37 55%, #b8902a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .faculty-section-heading p {
+      color: #9fb0c8
+    }
+
+    .faculty-card {
+      background: linear-gradient(160deg, #fff, #f6f2e6);
+      border: 1px solid rgba(212, 175, 55, .55);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, .45), 0 0 0 6px rgba(212, 175, 55, .06)
+    }
+
+    .faculty-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 38px 90px rgba(0, 0, 0, .55), 0 0 45px rgba(212, 175, 55, .35), 0 0 0 6px rgba(212, 175, 55, .14)
+    }
+
+    .faculty-card:before {
+      background: linear-gradient(90deg, #b8902a, #f6e7a8, #d4af37, #f6e7a8, #b8902a);
+      background-size: 200% 100%;
+      height: 5px
+    }
+
+    .faculty-photo-wrap {
+      width: auto;
+      margin: 16px 16px 0;
+      border-radius: 20px;
+      border: 2px solid rgba(212, 175, 55, .7);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, .18)
+    }
+
+    .faculty-card-content {
+      padding: 20px 22px 24px
+    }
+
+    .faculty-role {
+      background: linear-gradient(135deg, #f6e7a8, #d4af37);
+      color: #5a4308;
+      box-shadow: 0 6px 16px rgba(212, 175, 55, .35);
+      font-size: 8.5px
+    }
+
+    .faculty-card-content h3 {
+      font-size: 21px;
+      color: #0b1220;
+      margin: 13px 0 6px
+    }
+
+    .faculty-card-content h3:after {
+      content: "";
+      display: block;
+      width: 38px;
+      height: 2px;
+      margin: 10px auto 0;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent)
+    }
+
+    .faculty-card-content p {
+      color: #5b6677;
+      font-weight: 500
+    }
+
+    .faculty-mail {
+      background: rgba(212, 175, 55, .14);
+      color: #a8801c
+    }
+
+    .faculty-card:hover .faculty-mail {
+      background: #d4af37;
+      color: #fff
+    }
+
+    .faculty-photo-placeholder span {
+      background: linear-gradient(135deg, #d4af37, #9a741a);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, .35)
+    }
+
+    .faculty-photo-placeholder:before {
+      border-color: rgba(212, 175, 55, .35)
+    }
+
+    .faculty-vertical-line {
+      width: 2px;
+      background: linear-gradient(180deg, rgba(212, 175, 55, .15), #d4af37, rgba(212, 175, 55, .15));
+      box-shadow: 0 0 14px rgba(212, 175, 55, .35)
+    }
+
+    .faculty-vertical-line span {
+      background: #f6e7a8;
+      box-shadow: 0 0 0 6px rgba(212, 175, 55, .15), 0 0 24px rgba(212, 175, 55, .7)
+    }
+
+    .tree-child:before {
+      background: linear-gradient(180deg, #d4af37, rgba(212, 175, 55, .3));
+      box-shadow: 0 0 10px rgba(212, 175, 55, .4)
+    }
+
+    .tree-row.n2:before {
+      background: linear-gradient(90deg, transparent, #d4af37 20%, #d4af37 80%, transparent);
+      box-shadow: 0 0 12px rgba(212, 175, 55, .45)
+    }
+
+    .faculty-group-label {
+      color: #e6c565;
+      font-size: 10px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, .4);
+      background: rgba(212, 175, 55, .07)
+    }
+
+    .faculty-group-label:before,
+    .faculty-group-label:after {
+      background: linear-gradient(90deg, transparent, #d4af37)
+    }
+
+    .faculty-scroll-hint p {
+      color: #8294b0
+    }
+
+    .faculty-scroll-hint span {
+      background: linear-gradient(90deg, transparent, #d4af37)
+    }
+
+    .faculty-photo-wrap:after {
+      border-radius: inherit
+    }
+
+    /* Consistent hierarchy: category name is the primary heading; its context is secondary. */
+    .tree-category-head .category-heading-copy h3 {
+      margin: 0 0 5px;
+      font-size: clamp(1.25rem, 2vw, 1.55rem);
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: .045em;
+      text-transform: uppercase;
+      color: #172033;
+    }
+    .tree-category-head .category-heading-copy p {
+      margin: 0;
+      font-size: .92rem;
+      line-height: 1.5;
+      font-weight: 500;
+      color: #64748b;
+    }
+  
+</style>
+<style id="cc-particles-layer">body{background:linear-gradient(135deg,#f8fbff,#eef7f7 55%,#faf7ff)!important}#cc-particles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}body>*:not(#cc-particles){position:relative;z-index:1}
+    /* Premium horizontal leadership layout */
+    .horizontal-leadership-tree { width:100%; align-items:stretch; gap:24px; }
+    .leadership-horizontal-row { width:100%; display:flex; flex-wrap:nowrap; align-items:flex-start; justify-content:flex-start; gap:22px; overflow-x:auto; overflow-y:hidden; padding:24px 14px 38px; scrollbar-width:thin; scrollbar-color:rgba(212,175,55,.65) rgba(255,255,255,.08); scroll-behavior:smooth; }
+    .leadership-horizontal-row::-webkit-scrollbar { height:8px; }
+    .leadership-horizontal-row::-webkit-scrollbar-track { background:rgba(255,255,255,.07); border-radius:999px; }
+    .leadership-horizontal-row::-webkit-scrollbar-thumb { background:linear-gradient(90deg,#b99125,#f1d778); border-radius:999px; }
+    .leadership-horizontal-row .faculty-card { box-sizing:border-box; flex:0 0 238px; width:238px; min-height:300px; border-radius:24px; padding:20px 16px 18px; display:flex; flex-direction:column; align-items:center; text-align:center; position:relative; overflow:hidden; background:linear-gradient(145deg,#fff 0%,#f6fafb 100%); border:1px solid rgba(212,175,55,.32); box-shadow:0 12px 28px rgba(2,12,30,.22), inset 0 1px 0 rgba(255,255,255,.9); transition:transform .25s ease,box-shadow .25s ease; }
+    .leadership-horizontal-row .faculty-card:hover { transform:translateY(-7px); box-shadow:0 18px 34px rgba(2,12,30,.3),0 0 0 1px rgba(212,175,55,.3); }
+    .leadership-horizontal-row .faculty-photo-wrap { flex:0 0 116px; width:116px; height:116px; border-radius:50%; overflow:hidden; margin:8px auto 16px; position:relative; box-shadow:0 7px 18px rgba(10,25,50,.16); border:3px solid #dfbd53; }
+    .leadership-horizontal-row .faculty-photo-wrap:after, .leadership-horizontal-row .faculty-photo-wrap:before { border-radius:50%; }
+    .leadership-horizontal-row .faculty-photo { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+    .leadership-horizontal-row .faculty-photo-glow { border-radius:50%; }
+    .leadership-horizontal-row .faculty-card-content { width:100%; text-align:center; padding:0 2px 4px; display:flex; flex-direction:column; align-items:center; gap:7px; }
+    .leadership-horizontal-row .faculty-role { position:static; display:inline-block; order:0; max-width:100%; border-radius:999px; padding:7px 11px; font-size:9px; line-height:1.35; letter-spacing:1.1px; white-space:normal; text-align:center; margin:0 auto 2px; }
+    .leadership-horizontal-row .faculty-card-content h3 { order:1; margin:0; font-size:19px; line-height:1.25; overflow-wrap:anywhere; color:#101a2c; }
+    .leadership-horizontal-row .faculty-card-content p { order:2; margin:0; font-size:13px; line-height:1.5; color:#64758a; }
+    .leadership-horizontal-row .faculty-mail { order:3; position:static; margin:10px auto 0; }
+    .leadership-stack { flex:0 0 238px; width:238px; display:flex; flex-direction:column; gap:18px; align-self:flex-start; }
+    .leadership-stack .faculty-card { flex-basis:auto; width:100%; min-height:270px; }
+    .leadership-stack .faculty-photo-wrap { width:96px; height:96px; flex-basis:96px; margin-bottom:12px; }
+    .leadership-stack .faculty-card-content h3 { font-size:17px; }
+    .leadership-stack .faculty-card-content p { font-size:12px; }
+    @media(max-width:700px){ .leadership-horizontal-row { justify-content:flex-start; gap:16px; padding-left:8px;padding-right:8px; } .leadership-horizontal-row .faculty-card { flex-basis:224px;width:224px; } .leadership-stack { flex-basis:224px;width:224px; } }
+
+/* FINAL: horizontal sequence of columns; paired roles vertically stacked within each column */
+.horizontal-leadership-tree { width:100% !important; display:flex !important; flex-direction:column !important; align-items:stretch !important; }
+.leadership-horizontal-row { width:100% !important; display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important; align-items:flex-start !important; gap:24px !important; overflow-x:auto !important; overflow-y:hidden !important; padding:24px 18px 32px !important; }
+.leadership-horizontal-row > .faculty-card { flex:0 0 238px !important; width:238px !important; min-width:238px !important; min-height:330px !important; }
+.leadership-horizontal-row > .leadership-stack { flex:0 0 238px !important; width:238px !important; min-width:238px !important; display:flex !important; flex-direction:column !important; gap:18px !important; align-self:flex-start !important; }
+.leadership-horizontal-row > .leadership-stack > .faculty-card { box-sizing:border-box !important; width:100% !important; min-width:100% !important; flex:0 0 auto !important; min-height:290px !important; }
+.leadership-horizontal-row .faculty-card { box-sizing:border-box !important; overflow:hidden !important; padding:20px 14px 18px !important; display:flex !important; flex-direction:column !important; align-items:center !important; text-align:center !important; border-radius:24px !important; background:linear-gradient(145deg,#fff 0%,#f6fafb 100%) !important; border:1px solid rgba(212,175,55,.38) !important; box-shadow:0 12px 28px rgba(2,12,30,.18),inset 0 1px 0 rgba(255,255,255,.9) !important; }
+.leadership-horizontal-row .faculty-photo-wrap { flex:0 0 108px !important; width:108px !important; height:108px !important; border-radius:50% !important; margin:6px auto 14px !important; overflow:hidden !important; border:3px solid #dfbd53 !important; }
+.leadership-horizontal-row .faculty-photo { width:100% !important; height:100% !important; object-fit:cover !important; border-radius:50% !important; }
+.leadership-horizontal-row .faculty-card-content { width:100% !important; display:flex !important; flex-direction:column !important; align-items:center !important; text-align:center !important; gap:8px !important; overflow-wrap:anywhere !important; }
+.leadership-horizontal-row .faculty-role { position:static !important; order:0 !important; display:inline-block !important; white-space:normal !important; text-align:center !important; max-width:100% !important; margin:0 auto 2px !important; border-radius:999px !important; padding:7px 10px !important; font-size:9px !important; line-height:1.35 !important; letter-spacing:1px !important; }
+.leadership-horizontal-row .faculty-card-content h3 { order:1 !important; margin:0 !important; font-size:18px !important; line-height:1.25 !important; color:#101a2c !important; overflow-wrap:anywhere !important; }
+.leadership-horizontal-row .faculty-card-content p { order:2 !important; margin:0 !important; font-size:12px !important; line-height:1.45 !important; color:#64758a !important; }
+.leadership-horizontal-row .faculty-mail { order:3 !important; position:static !important; margin:8px auto 0 !important; }
+.leadership-horizontal-row > .leadership-stack > .faculty-card .faculty-photo-wrap { flex-basis:96px !important; width:96px !important; height:96px !important; }
+@media(max-width:700px){ .leadership-horizontal-row { gap:16px !important; padding-left:10px !important; padding-right:10px !important; } .leadership-horizontal-row > .faculty-card,.leadership-horizontal-row > .leadership-stack { flex-basis:224px !important; width:224px !important; min-width:224px !important; } }
+
+/* Final polish: remove legacy photo overlays/connector strokes and keep arrows in the gaps */
+.leadership-horizontal-row .faculty-photo-wrap::before,
+.leadership-horizontal-row .faculty-photo-wrap::after,
+.leadership-horizontal-row .faculty-photo-glow::before,
+.leadership-horizontal-row .faculty-photo-glow::after { content:none !important; display:none !important; }
+.leadership-horizontal-row .faculty-photo-wrap { isolation:isolate; background:transparent; }
+.leadership-horizontal-row .faculty-photo { position:relative; z-index:1; display:block; }
+.leadership-horizontal-row .leadership-flow-arrow {
+  flex:0 0 34px; width:34px; min-width:34px; align-self:center;
+  display:flex; align-items:center; justify-content:center;
+  color:#e2bd45; font-size:30px; font-weight:800; line-height:1;
+  text-shadow:0 3px 10px rgba(226,189,69,.28);
+  margin:0 -5px;
+}
+.leadership-horizontal-row.institutional-row { align-items:center !important; gap:26px !important; }
+.leadership-horizontal-row.student-row { align-items:center !important; justify-content:center !important; gap:26px !important; }
+.leadership-horizontal-row.institutional-row > .faculty-card:nth-of-type(1),
+.leadership-horizontal-row.institutional-row > .faculty-card:nth-of-type(2),
+.leadership-horizontal-row.student-row > .faculty-card:first-child { transform:translateY(34px); }
+.leadership-horizontal-row.institutional-row > .faculty-card:nth-of-type(1):hover,
+.leadership-horizontal-row.institutional-row > .faculty-card:nth-of-type(2):hover,
+.leadership-horizontal-row.student-row > .faculty-card:first-child:hover { transform:translateY(27px); }
+.leadership-horizontal-row.student-row { padding-left:36px !important; padding-right:36px !important; }
+.faculty-group-label.tree-label { display:flex !important; justify-content:center !important; text-align:center !important; width:100% !important; }
+.faculty-group-label.tree-label span { margin-inline:auto !important; text-align:center !important; }
+
+/* Leadership tree arrows remain visible on desktop; mobile stacks vertically without arrows. */
+@media (max-width:700px) {
+  .horizontal-leadership-tree { width:100% !important; overflow:visible !important; }
+  .leadership-horizontal-row {
+    width:100% !important;
+    display:flex !important;
+    flex-direction:column !important;
+    flex-wrap:nowrap !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:18px !important;
+    overflow-x:hidden !important;
+    overflow-y:visible !important;
+    padding:18px 12px 26px !important;
+  }
+  .leadership-horizontal-row .leadership-flow-arrow { display:none !important; }
+  .leadership-horizontal-row > .faculty-card,
+  .leadership-horizontal-row > .leadership-stack {
+    flex:0 0 auto !important;
+    width:min(100%, 340px) !important;
+    min-width:0 !important;
+    max-width:340px !important;
+    margin:0 auto !important;
+  }
+  .leadership-horizontal-row > .leadership-stack {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    gap:18px !important;
+  }
+  .leadership-horizontal-row > .leadership-stack > .faculty-card {
+    width:100% !important;
+    min-width:0 !important;
+    max-width:340px !important;
+    min-height:290px !important;
+  }
+  .leadership-horizontal-row.institutional-row > .faculty-card:nth-of-type(1),
+  .leadership-horizontal-row.institutional-row > .faculty-card:nth-of-type(2),
+  .leadership-horizontal-row.student-row > .faculty-card:first-child,
+  .leadership-horizontal-row.institutional-row > .faculty-card:nth-of-type(1):hover,
+  .leadership-horizontal-row.institutional-row > .faculty-card:nth-of-type(2):hover,
+  .leadership-horizontal-row.student-row > .faculty-card:first-child:hover {
+    transform:none !important;
+  }
+  .leadership-horizontal-row.student-row { padding-left:12px !important; padding-right:12px !important; }
+}
+
+    /* Refined official-structure intro panel */
+    .directory-intro{
+      position:relative; isolation:isolate; overflow:hidden;
+      display:grid; grid-template-columns:minmax(0,1fr); gap:10px;
+      max-width:1120px; margin:0 auto 28px; padding:30px 34px 32px;
+      border:1px solid rgba(198,157,73,.24); border-radius:24px;
+      background:radial-gradient(ellipse at 92% 0%,rgba(219,184,111,.19),transparent 38%),linear-gradient(135deg,#fff 0%,#f7f9fc 58%,#f3f6f9 100%);
+      box-shadow:0 18px 48px rgba(20,32,52,.08),inset 0 1px 0 rgba(255,255,255,.95);
+    }
+    .directory-intro:before{content:"";position:absolute;z-index:-1;left:0;top:22px;bottom:22px;width:4px;border-radius:0 5px 5px 0;background:linear-gradient(180deg,#e2bd63,#9d762d)}
+    .directory-intro .directory-pill{display:inline-flex;align-items:center;gap:9px;width:max-content;padding:7px 12px;border-radius:999px;background:#f7f0df;border:1px solid rgba(194,151,63,.25);color:#987027;font-size:10px;font-weight:900;letter-spacing:.17em;line-height:1;text-transform:uppercase}
+    .directory-intro .directory-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:#c69a43;box-shadow:0 0 0 4px rgba(198,154,67,.13)}
+    .directory-intro h2{margin:3px 0 0!important;color:#172238;font-size:clamp(25px,3vw,36px)!important;line-height:1.12;letter-spacing:-.045em;font-weight:850}
+    .directory-intro p{max-width:760px;margin:0;color:#64748b;font-size:14px;line-height:1.75}
+    .faculty-council-section{width:min(1480px,96%)!important;margin-top:30px!important}
+    @media(max-width:700px){.directory-intro{padding:23px 21px 25px;border-radius:19px;margin-bottom:22px}.directory-intro p{font-size:13px}.faculty-council-section{width:100%!important;border-radius:24px!important;padding:48px 14px 54px!important}}
+  </style>
+<style id="vertical-leadership-refresh">
+  .faculty-council-section.faculty-council-vertical{
+    position:relative; isolation:isolate; overflow:hidden;
+    width:min(1240px,96%)!important; margin:42px auto!important;
+    padding:clamp(28px,4vw,52px) clamp(16px,3vw,38px);
+    border:1px solid rgba(218,184,105,.26); border-radius:30px;
+    background:
+      radial-gradient(ellipse at 12% 0%,rgba(198,157,75,.16),transparent 34%),
+      radial-gradient(ellipse at 92% 100%,rgba(78,111,145,.18),transparent 38%),
+      linear-gradient(145deg,#101a2b 0%,#17243a 52%,#101827 100%);
+    box-shadow:0 24px 65px rgba(13,22,37,.20),inset 0 1px 0 rgba(255,255,255,.07);
+  }
+  .faculty-council-vertical:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.36;background-image:radial-gradient(rgba(220,190,125,.22) .7px,transparent .7px);background-size:24px 24px;mask-image:linear-gradient(135deg,#000,transparent 68%)}
+  .faculty-council-vertical .faculty-section-heading{margin-bottom:30px;text-align:center}
+  .faculty-council-vertical .faculty-heading-eyebrow{color:#d9b866}
+  .faculty-council-vertical .faculty-section-heading h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em;color:#fff}
+  .faculty-council-vertical .faculty-section-heading h2 span{background:linear-gradient(110deg,#f2d78f,#c49e59);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .faculty-council-vertical .faculty-section-heading p{color:#c0cad8}
+  .vertical-leadership-tree{width:min(100%,1040px);margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:22px}
+  .vertical-leadership-group{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,260px));justify-content:center;align-items:stretch;gap:20px 28px}
+  .vertical-leadership-group.single-leader{grid-template-columns:minmax(0,260px)}
+  .vertical-leadership-group.three-leaders{grid-template-columns:repeat(3,minmax(0,260px))!important;justify-content:center;width:100%;}
+  .vertical-leader-card{box-sizing:border-box;width:100%;min-height:0;padding:15px 18px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:20px;background:linear-gradient(145deg,#fff 0%,#f5f8fb 100%);border:1px solid rgba(218,184,105,.52);box-shadow:0 12px 28px rgba(0,0,0,.20),inset 0 1px 0 #fff;transition:transform .22s ease,box-shadow .22s ease}
+  .vertical-leader-card:hover{transform:translateY(-3px);box-shadow:0 17px 34px rgba(0,0,0,.26)}
+  .vertical-leader-photo{width:82px;height:82px;flex:0 0 82px;overflow:hidden;border-radius:50%;border:3px solid #d6b45f;background:#e8edf0;box-shadow:0 5px 15px rgba(24,39,55,.13);margin:0 auto 10px}
+  .vertical-leader-photo img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
+  .vertical-leader-photo.vertical-photo-placeholder{display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#e5c979,#a77b27);color:white;font-size:32px;font-weight:800}
+  .vertical-leader-card h3{order:1;margin:0 0 8px;color:#172333;font-size:17px;line-height:1.25;font-weight:800;overflow-wrap:anywhere}
+  .vertical-leader-role{order:2;display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:6px 11px;border-radius:999px;background:linear-gradient(110deg,#f4e6b7,#d8b65d);color:#5d471b;font-size:9px;line-height:1.35;font-weight:900;letter-spacing:.11em;text-align:center}
+  .vertical-leadership-section-label{width:min(100%,560px);margin:8px auto -8px;padding:12px 18px;border:1px solid rgba(218,184,105,.34);border-radius:999px;background:linear-gradient(110deg,rgba(255,255,255,.10),rgba(222,187,112,.13));color:#f1d58e;font-size:12px;line-height:1.4;font-weight:900;letter-spacing:.13em;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.10)}
+  @media(max-width:650px){
+    .faculty-council-section.faculty-council-vertical{width:calc(100% - 20px)!important;margin:24px 10px!important;padding:24px 12px;border-radius:22px}
+    .vertical-leadership-tree{gap:16px}
+    .vertical-leadership-group,.vertical-leadership-group.single-leader{grid-template-columns:minmax(0,280px);gap:12px}
+    .vertical-leader-card{width:100%;padding:14px 15px}
+    .vertical-leader-photo{width:76px;height:76px;flex-basis:76px}
+    .vertical-leader-card h3{font-size:16px}
+    .vertical-leadership-section-label{font-size:10px;letter-spacing:.09em;padding:10px 12px}
+  }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/site-footer.css?v=cinzel-fix-20261205">
+<link rel="stylesheet" href="/css/site-navbar.css">
+<style id="gymkhana-leadership-final-fix">
+  /* Keep both incharge groups on one horizontal row on desktop. */
+  .faculty-council-section.faculty-council-vertical .vertical-leadership-tree > .vertical-leadership-group.three-leaders {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 260px)) !important;
+    grid-auto-flow: column !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 20px 28px !important;
+  }
+
+  /* All leadership portraits stay circular, while the crop shows head, shoulders and upper torso. */
+  .faculty-council-section.faculty-council-vertical .vertical-leader-photo.vertical-faculty-photo {
+    width: 112px !important;
+    height: 112px !important;
+    flex: 0 0 112px !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    margin: 0 auto 10px !important;
+    border: 3px solid #d6b45f !important;
+  }
+  .faculty-council-section.faculty-council-vertical .vertical-leader-photo.vertical-faculty-photo img {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    object-fit: cover !important;
+    object-position: 50% 28% !important;
+    border-radius: 50% !important;
+  }
+  .faculty-council-section.faculty-council-vertical .vertical-leader-photo.vertical-photo-placeholder {
+    width: 112px !important;
+    height: 112px !important;
+    flex: 0 0 112px !important;
+    border-radius: 50% !important;
+  }
+
+  @media (max-width: 650px) {
+    .faculty-council-section.faculty-council-vertical .vertical-leadership-tree > .vertical-leadership-group.three-leaders {
+      grid-template-columns: minmax(0, 280px) !important;
+      grid-auto-flow: row !important;
+      gap: 12px !important;
+    }
+  }
+</style>
+</head>
+
+<body class="homepage">
+  <%- include("partials/site-navbar") %>
+  <main>
+    <section class="directory-hero">
+      <div class="eyebrow">Find your community</div>
+      <h1>Explore Gymkhana</h1>
+      <p>Discover student leadership, clubs, committees and activity groups across cultural, technical, creative and
+        social-service interests. Explore every organisation without signing in. Student login is only needed for member
+        registration and student-only actions.</p>
+    </section>
+    <section class="directory-list">
+      <div class="directory-intro"><span class="directory-pill">OFFICIAL STRUCTURE</span>
+        <h2>Gymkhana Organisation</h2>
+        <p>Explore the complete student activity structure at Government College of Engineering, Amravati.</p>
+      </div>
+
+      <!-- =========================================================
+     FACULTY COUNCIL — PREMIUM TREE
+========================================================= -->
+      <section class="faculty-council-section faculty-council-vertical" id="faculty-council">
+        <div class="faculty-section-heading">
+          <div class="faculty-heading-eyebrow"><span class="faculty-heading-line"></span>GCOEA GYMKHANA · 2026–2027<span class="faculty-heading-line"></span></div>
+          <h2><span>Structure of Gymkhana</span></h2>
+          <p>Faculty, staff and student leaders steering the Gymkhana for Academic Year 2026–2027.</p>
+        </div>
+
+        <div class="vertical-leadership-tree">
+          <div class="vertical-leadership-group" aria-label="President and Vice President">
+            <article class="vertical-leader-card"><div class="vertical-leader-photo vertical-faculty-photo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/c_thumb,g_face,w_360,h_480,z_0.7/v1792730777/princi.jpg" alt="Prof. Dr. A. M. Mahalle" loading="lazy"></div><h3>Prof. Dr. A. M. Mahalle</h3><span class="vertical-leader-role">PRESIDENT</span></article>
+            <article class="vertical-leader-card"><div class="vertical-leader-photo vertical-faculty-photo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/c_thumb,g_face,w_360,h_480,z_0.7/v1792729964/farkade.jpg" alt="Prof. H. S. Farkade" loading="lazy"></div><h3>Prof. H. S. Farkade</h3><span class="vertical-leader-role">VICE PRESIDENT</span></article>
+          </div>
+          <span class="vertical-tree-line" aria-hidden="true"></span>
+          <div class="vertical-leadership-group three-leaders" aria-label="Gymkhana Incharges">
+            <article class="vertical-leader-card"><div class="vertical-leader-photo vertical-faculty-photo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/c_thumb,g_face,w_360,h_480,z_0.7/v1796442484/ML_Gulhane.jpg" alt="Dr. M. L. Gulhane" loading="lazy"></div><h3>Dr. M. L. Gulhane</h3><span class="vertical-leader-role">GYMKHANA INCHARGE</span></article>
+            <article class="vertical-leader-card"><div class="vertical-leader-photo vertical-photo-placeholder"><span>A</span></div><h3>Prof. A. K. Baile</h3><span class="vertical-leader-role">GYMKHANA INCHARGE</span></article>
+            <article class="vertical-leader-card"><div class="vertical-leader-photo vertical-faculty-photo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/c_thumb,g_face,w_360,h_480,z_0.7/v1792729966/str.jpg" alt="Dr. S. R. Wankhade" loading="lazy"></div><h3>Dr. S. R. Wankhade</h3><span class="vertical-leader-role">GYMKHANA INCHARGE</span></article>
+          </div><span class="vertical-tree-line" aria-hidden="true"></span>
+          <div class="vertical-leadership-group" aria-label="Gymkhana support staff">
+            <article class="vertical-leader-card"><div class="vertical-leader-photo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/c_thumb,g_face,w_300,h_300,r_max/v1792729964/vighe.jpg" alt="Shri V. Vighe Ji" loading="lazy"></div><h3>Shri V. Vighe Ji</h3><span class="vertical-leader-role">PEON</span></article>
+            <article class="vertical-leader-card"><div class="vertical-leader-photo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/c_thumb,g_face,w_300,h_300,r_max/v1792729965/hambarde.jpg" alt="Shri P. Hambarde Ji" loading="lazy"></div><h3>Shri P. Hambarde Ji</h3><span class="vertical-leader-role">CLERK</span></article>
+          </div>
+
+          <div class="vertical-leadership-section-label">GYMKHANA SECRETARIES</div>
+          <span class="vertical-tree-line" aria-hidden="true"></span>
+          <div class="vertical-leadership-group single-leader" aria-label="Gymkhana Secretary">
+            <article class="vertical-leader-card"><div class="vertical-leader-photo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/c_thumb,g_face,w_300,h_300,r_max/v1792729964/jagptap.jpg" alt="Shrawan Jagtap" loading="lazy"></div><h3>Shrawan Jagtap</h3><span class="vertical-leader-role">GYMKHANA SECRETARY</span></article>
+          </div>
+          <span class="vertical-tree-line" aria-hidden="true"></span>
+          <div class="vertical-leadership-group" aria-label="Gymkhana Joint Secretaries">
+            <article class="vertical-leader-card"><div class="vertical-leader-photo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/c_thumb,g_face,w_300,h_300,r_max/v1792729963/prass.jpg" alt="Prasanna Deshmukh" loading="lazy"></div><h3>Prasanna Deshmukh</h3><span class="vertical-leader-role">GYMKHANA JOINT SECRETARY</span></article>
+            <article class="vertical-leader-card"><div class="vertical-leader-photo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/f_jpg,c_thumb,g_face,w_300,h_300,r_max/v1796464525/IMG_5133.heic" alt="Paridhi Jaiswal" loading="lazy"></div><h3>Paridhi Jaiswal</h3><span class="vertical-leader-role">GYMKHANA JOINT SECRETARY</span></article>
+          </div>
+
+          <div class="vertical-leadership-section-label">ASG ZENITH AND YOUTH FESTIVAL SECRETARIES</div>
+          <span class="vertical-tree-line" aria-hidden="true"></span>
+          <div class="vertical-leadership-group single-leader" aria-label="ASG Zenith and Youth Festival Secretary">
+            <article class="vertical-leader-card"><div class="vertical-leader-photo vertical-photo-placeholder"><span>A</span></div><h3>ASG Zenith &amp; Youth Festival</h3><span class="vertical-leader-role">SECRETARY</span></article>
+          </div>
+          <span class="vertical-tree-line" aria-hidden="true"></span>
+          <div class="vertical-leadership-group" aria-label="ASG Zenith and Youth Festival Joint Secretaries">
+            <article class="vertical-leader-card"><div class="vertical-leader-photo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/c_thumb,g_face,w_300,h_300,r_max/v1792730778/vaibha.jpg" alt="Vaibhav Dahapute" loading="lazy"></div><h3>Vaibhav Dahapute</h3><span class="vertical-leader-role">ASG ZENITH &amp; YOUTH FESTIVAL JOINT SECRETARY</span></article>
+            <article class="vertical-leader-card"><div class="vertical-leader-photo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/c_thumb,g_face,w_300,h_300,r_max/v1792729965/tanushree.jpg" alt="Tanushree Kadu" loading="lazy"></div><h3>Tanushree Kadu</h3><span class="vertical-leader-role">ASG ZENITH &amp; YOUTH FESTIVAL JOINT SECRETARY</span></article>
+          </div>
+        </div>
+      </section>
+
+      <div class="official-tree">
+        <div class="tree-level tree-root-level"><a class="tree-card root-card" href="/gymkhana/gymkhana">
+            <div class="org-logo"><img
+                src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png" alt="Gymkhana"
+                onerror="this.onerror=null;this.src='https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'"><span>G</span></div>
+            <div>
+              <h3>Gymkhana</h3>
+              <p>Student activities & campus ecosystem</p>
+            </div><i data-i="chevron-right"></i>
+          </a></div>
+        <div class="tree-connector"></div>
+        <div class="tree-children">
+          <div class="tree-level"><a class="tree-card" href="/gymkhana/sports-council">
+              <div class="org-logo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png" alt="Sports Council"
+                  onerror="this.onerror=null;this.src='https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'"><span>SC</span></div>
+              <div>
+                <h3>Sports Council</h3>
+                <p>Sports, athletics and student recreation</p>
+              </div><i data-i="chevron-right"></i>
+            </a></div>
+          <div class="tree-level"><a class="tree-card" href="/gymkhana/zenith">
+              <div class="org-logo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png" alt="The ASG Zenith"
+                  onerror="this.onerror=null;this.src='https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'"><span>Z</span></div>
+              <div>
+                <h3>The ASG Zenith</h3>
+                <p>Student leadership and campus initiatives</p>
+              </div><i data-i="chevron-right"></i>
+            </a></div>
+        </div>
+        <div class="tree-connector"></div>
+        <div class="tree-category">
+          <div class="tree-category-head"><span>01</span>
+            <div class="category-heading-copy"><h3>CULTURAL CLUBS</h3>
+              <p>Culture, performance & expression</p>
+            </div>
+          </div>
+          <div class="directory-cards">
+            <a class="directory-org-card" href="/gymkhana/g-natraj-dance-club">
+              <div class="org-card-top">
+                <div class="org-card-logo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1796352574/gnatraj.png" alt="G-Natraj Dance Club"
+                    onerror="this.onerror=null;this.src='https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'"><span>GN</span></div><span class="org-card-arrow">↗</span>
+              </div>
+              <div class="org-card-copy"><h4>G-Natraj Dance Club</h4><span class="org-card-link">Explore organisation <b>→</b></span>
+              </div>
+            </a>
+            <a class="directory-org-card" href="/gymkhana/abhimanch-drama-club">
+              <div class="org-card-top">
+                <div class="org-card-logo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1796352745/abhimanch_logo_-_Adwait_Pimpalgaonkar.png" alt="Abhimanch Drama Club"
+                    onerror="this.onerror=null;this.src='https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'"><span>AD</span></div><span class="org-card-arrow">↗</span>
+              </div>
+              <div class="org-card-copy"><h4>Abhimanch Drama Club</h4><span class="org-card-link">Explore organisation <b>→</b></span>
+              </div>
+            </a>
+            <a class="directory-org-card" href="/gymkhana/kalangan-the-art-club">
+              <div class="org-card-top">
+                <div class="org-card-logo"><img
+                    src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792490249/%E0%A4%95%E0%A4%B2%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A4%A3_logo_-_Ayush_Navghare.png"
+                    alt="Kalangan The Art Club" onerror="this.onerror=null;this.src='https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'"><span>KA</span></div><span
+                  class="org-card-arrow">↗</span>
+              </div>
+              <div class="org-card-copy"><h4>Kalangan The Art Club</h4><span class="org-card-link">Explore organisation <b>→</b></span>
+              </div>
+            </a>
+            <a class="directory-org-card" href="/gymkhana/swaralay-music-club">
+              <div class="org-card-top">
+                <div class="org-card-logo"><img
+                    src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792490213/225026cb-28db-4cc2-8b23-75d206c3e393_-_prajwal.jpg"
+                    alt="Swaralay Music Club" onerror="this.onerror=null;this.src='https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'"><span>SM</span></div><span
+                  class="org-card-arrow">↗</span>
+              </div>
+              <div class="org-card-copy"><h4>Swaralay Music Club</h4><span class="org-card-link">Explore organisation <b>→</b></span>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="tree-category">
+          <div class="tree-category-head"><span>02</span>
+            <div class="category-heading-copy"><h3>CORE COMMITTEES</h3>
+              <p>Operations & execution</p>
+            </div>
+          </div>
+          <div class="directory-cards">
+            <a class="directory-org-card" href="/gymkhana/reception-and-prize-distribution">
+              <div class="org-card-top">
+                <div class="org-card-logo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png"
+                    alt="Reception and Prize Distribution" onerror="this.onerror=null;this.src='https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'"><span>RP</span></div>
+                <span class="org-card-arrow">↗</span>
+              </div>
+              <div class="org-card-copy"><h4>Reception and Prize Distribution</h4><span class="org-card-link">Explore organisation
+                  <b>→</b></span>
+              </div>
+            </a><a class="directory-org-card" href="/gymkhana/design-and-documentation">
+              <div class="org-card-top">
+                <div class="org-card-logo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png"
+                    alt="Design and Documentation" onerror="this.onerror=null;this.src='https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'"><span>DD</span></div><span
+                  class="org-card-arrow">↗</span>
+              </div>
+              <div class="org-card-copy"><h4>Design and Documentation</h4><span class="org-card-link">Explore organisation <b>→</b></span>
+              </div>
+            </a><a class="directory-org-card" href="/gymkhana/ground-preparation-and-maintenance">
+              <div class="org-card-top">
+                <div class="org-card-logo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png"
+                    alt="Ground Preparation and Maintenance" onerror="this.onerror=null;this.src='https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'"><span>GP</span></div>
+                <span class="org-card-arrow">↗</span>
+              </div>
+              <div class="org-card-copy"><h4>Ground Preparation and Maintenance</h4><span class="org-card-link">Explore organisation
+                  <b>→</b></span>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="tree-category">
+          <div class="tree-category-head"><span>03</span>
+            <div class="category-heading-copy"><h3>PERSONALITY DEVELOPMENT</h3>
+              <p>Growth beyond the classroom</p>
+            </div>
+          </div>
+          <div class="directory-cards"><a class="directory-org-card" href="/gymkhana/mudliyar-trophy">
+              <div class="org-card-top">
+                <div class="org-card-logo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1796352675/IMG-20261020-WA0009_-_Prathmesh_Gugale.jpg" alt="Mudliyar Trophy"
+                    onerror="this.onerror=null;this.src='https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'"><span>MT</span></div><span class="org-card-arrow">↗</span>
+              </div>
+              <div class="org-card-copy"><h4>Mudliyar Trophy</h4><span class="org-card-link">Explore organisation <b>→</b></span>
+              </div>
+            </a><a class="directory-org-card" href="/gymkhana/hobby-center">
+              <div class="org-card-top">
+                <div class="org-card-logo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png" alt="Hobby Center"
+                    onerror="this.onerror=null;this.src='https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'"><span>HC</span></div><span class="org-card-arrow">↗</span>
+              </div>
+              <div class="org-card-copy"><h4>Hobby Center</h4><span class="org-card-link">Explore organisation <b>→</b></span>
+              </div>
+            </a></div>
+        </div>
+        <div class="tree-category">
+          <div class="tree-category-head"><span>04</span>
+            <div class="category-heading-copy"><h3>CREATIVE COMMITTEE</h3>
+              <p>Campus publishing & storytelling</p>
+            </div>
+          </div>
+          <div class="directory-cards"><a class="directory-org-card" href="/gymkhana/magazine-committee">
+              <div class="org-card-top">
+                <div class="org-card-logo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png" alt="Annual Magazine Committee"
+                    onerror="this.onerror=null;this.src='https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'"><span>MG</span></div><span class="org-card-arrow">↗</span>
+              </div>
+              <div class="org-card-copy"><h4>Annual Magazine Committee</h4><span class="org-card-link">Explore organisation <b>→</b></span>
+              </div>
+            </a><a class="directory-org-card" href="/gymkhana/newsletter-committee">
+              <div class="org-card-top">
+                <div class="org-card-logo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png" alt="Newsletter Committee"
+                    onerror="this.onerror=null;this.src='https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'"><span>NL</span></div><span class="org-card-arrow">↗</span>
+              </div>
+              <div class="org-card-copy"><h4>Newsletter Committee</h4><span class="org-card-link">Explore organisation <b>→</b></span>
+              </div>
+            </a></div>
+        </div>
+        <div class="tree-category">
+          <div class="tree-category-head"><span>05</span>
+            <div class="category-heading-copy"><h3>CELLS</h3>
+              <p>Service, discipline & community engagement</p>
+            </div>
+          </div>
+          <div class="directory-cards">
+            <a class="directory-org-card" href="/gymkhana/nss">
+              <div class="org-card-top">
+                <div class="org-card-logo"><img
+                    src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792492442/3549526ecb3bb855e45ddde81cdf92f4_-_Ashwajit_Dahiwade.png"
+                    alt="NSS" onerror="this.onerror=null;this.src='https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'"><span>NSS</span></div><span
+                  class="org-card-arrow">↗</span>
+              </div>
+              <div class="org-card-copy">
+                <h4>NSS</h4><span class="org-card-link">Explore organisation <b>→</b></span>
+              </div>
+            </a>
+            <a class="directory-org-card" href="/gymkhana/ncc">
+              <div class="org-card-top">
+                <div class="org-card-logo"><img
+                    src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792492434/images_-_Raavi_Khakse.png"
+                    alt="NCC" onerror="this.onerror=null;this.src='https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'"><span>NCC</span></div><span
+                  class="org-card-arrow">↗</span>
+              </div>
+              <div class="org-card-copy">
+                <h4>NCC</h4><span class="org-card-link">Explore organisation <b>→</b></span>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="tree-category">
+          <div class="tree-category-head"><span>06</span>
+            <div class="category-heading-copy"><h3>TECHNICAL COMMITTEE</h3>
+              <p>Avishkar Trophy</p>
+            </div>
+          </div>
+          <div class="directory-cards"><a class="directory-org-card" href="/gymkhana/avishkar-trophy">
+              <div class="org-card-top">
+                <div class="org-card-logo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792490293/file_00000000e38882119cfc4adbc027154f_-_Rohansinh_Chouhan.png" alt="Avishkar Trophy"
+                    onerror="this.onerror=null;this.src='https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'"><span>AT</span></div><span class="org-card-arrow">↗</span>
+              </div>
+              <div class="org-card-copy"><h4>Avishkar Trophy</h4><span class="org-card-link">Explore organisation <b>→</b></span>
+              </div>
+            </a></div>
+        </div>
+        <div class="tree-category">
+          <div class="tree-category-head"><span>07</span>
+            <div class="category-heading-copy"><h3>OTHER</h3><p>Special student activities</p></div>
+          </div>
+          <div class="directory-cards"><a class="directory-org-card" href="/gymkhana/ladies-activities">
+              <div class="org-card-top">
+                <div class="org-card-logo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png" alt="Ladies Activities"
+                    onerror="this.onerror=null;this.src='https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'"><span>LA</span></div><span class="org-card-arrow">↗</span>
+              </div>
+              <div class="org-card-copy"><h4>Ladies Activities</h4><span class="org-card-link">Explore organisation <b>→</b></span>
+              </div>
+            </a></div>
+        </div>
+      </div>
+      <div style="margin-top:38px"><a class="btn-secondary btn-large" href="/"><i data-i="arrow-left"></i> Back to
+          homepage</a></div>
+    </section>
+  </main>
+  <%- include("partials/site-footer") %>
+<script src="/js/particles.js"></script>
+<style id="leadership-section-lines-fix">
+.vertical-leadership-tree{gap:10px!important}
+.vertical-tree-line{display:block;width:2px;height:27px;flex:0 0 27px;margin:0 auto;background:linear-gradient(180deg,rgba(191,151,66,.18),#c5a34f 45%,rgba(191,151,66,.18));border-radius:99px;box-shadow:0 0 8px rgba(197,163,79,.18)}
+.vertical-leadership-section-label{margin:24px auto 4px!important;width:min(100%,650px)!important}
+.vertical-leadership-group{position:relative}
+@media(max-width:640px){.vertical-leadership-group{grid-template-columns:minmax(0,280px)!important}.vertical-tree-line{height:22px;flex-basis:22px}.vertical-leadership-section-label{margin-top:18px!important}}
+</style>
+
+<style id="leadership-background-and-photo-framing-fix">
+  /* Dark premium architectural backdrop; all leadership content and layout remain unchanged. */
+  .faculty-council-section.faculty-council-vertical{
+    background:
+      radial-gradient(ellipse at 14% 12%,rgba(194,151,70,.20),transparent 30%),
+      radial-gradient(ellipse at 88% 82%,rgba(53,91,139,.25),transparent 36%),
+      radial-gradient(ellipse at 50% 120%,rgba(120,78,45,.13),transparent 42%),
+      linear-gradient(132deg,#080f1d 0%,#101b2d 46%,#0b1423 100%) !important;
+    border:1px solid rgba(215,180,101,.38) !important;
+    box-shadow:0 28px 80px rgba(2,8,18,.42),inset 0 1px 0 rgba(255,255,255,.08),inset 0 0 70px rgba(74,105,145,.08) !important;
+  }
+  .faculty-council-section.faculty-council-vertical:before{
+    content:"" !important; position:absolute !important; inset:0 !important; z-index:-1 !important;
+    opacity:.62 !important; pointer-events:none !important;
+    background-image:
+      radial-gradient(circle at 1px 1px,rgba(225,190,119,.30) 1px,transparent 1.4px),
+      linear-gradient(115deg,transparent 0 38%,rgba(214,177,102,.075) 38.1%,transparent 38.35% 67%,rgba(112,151,195,.07) 67.1%,transparent 67.35%),
+      linear-gradient(25deg,transparent 0 72%,rgba(214,177,102,.07) 72.1%,transparent 72.35%);
+    background-size:28px 28px,100% 100%,100% 100%;
+    mask-image:linear-gradient(135deg,rgba(0,0,0,.9),transparent 78%) !important;
+  }
+  .faculty-council-section.faculty-council-vertical:after{
+    content:"" !important; position:absolute !important; inset:13px !important; z-index:-1 !important;
+    border:1px solid rgba(219,184,111,.12) !important; border-radius:22px !important;
+    background:linear-gradient(135deg,rgba(255,255,255,.025),transparent 42%,rgba(255,255,255,.012)) !important;
+    pointer-events:none !important;
+  }
+  .faculty-council-vertical .faculty-heading-eyebrow{color:#e1c078 !important}
+  .faculty-council-vertical .faculty-heading-line{background:linear-gradient(90deg,transparent,#d7b365) !important}
+  .faculty-council-vertical .faculty-section-heading h2{color:#f7f8fb !important}
+  .faculty-council-vertical .faculty-section-heading h2 span{
+    background:linear-gradient(110deg,#f4dfa7,#c99b4d 58%,#f0d48e) !important;
+    -webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;
+  }
+  .faculty-council-vertical .faculty-section-heading p{color:#aebdd0 !important}
+  .vertical-leader-photo img{
+    object-fit:cover !important;
+    object-position:50% 24% !important;
+  }
+  @media(max-width:650px){
+    .faculty-council-section.faculty-council-vertical{
+      background:
+        radial-gradient(ellipse at 12% 4%,rgba(194,151,70,.17),transparent 34%),
+        radial-gradient(ellipse at 95% 90%,rgba(53,91,139,.20),transparent 38%),
+        linear-gradient(145deg,#080f1d 0%,#101b2d 58%,#0b1423 100%) !important;
+    }
+    .faculty-council-section.faculty-council-vertical:after{inset:8px!important;border-radius:16px!important}
+  }
+</style>
+
+<style id="gymkhana-structure-pattern-visibility-fix">
+.faculty-council-section.faculty-council-vertical{
+  isolation:isolate !important;
+  position:relative !important;
+}
+.faculty-council-section.faculty-council-vertical:before{
+  z-index:0 !important;
+  opacity:.88 !important;
+  background-image:
+    radial-gradient(circle at 1px 1px,rgba(235,202,137,.48) 1.15px,transparent 1.6px),
+    linear-gradient(115deg,transparent 0 38%,rgba(225,190,119,.14) 38.1%,transparent 38.45% 67%,rgba(142,177,218,.13) 67.1%,transparent 67.45%),
+    linear-gradient(25deg,transparent 0 72%,rgba(225,190,119,.13) 72.1%,transparent 72.45%) !important;
+  background-size:26px 26px,100% 100%,100% 100% !important;
+  mask-image:linear-gradient(135deg,rgba(0,0,0,.98),rgba(0,0,0,.72) 72%,rgba(0,0,0,.42)) !important;
+}
+.faculty-council-section.faculty-council-vertical:after{
+  z-index:0 !important;
+}
+.faculty-council-section.faculty-council-vertical > *,
+.faculty-council-section.faculty-council-vertical .faculty-section-heading,
+.faculty-council-section.faculty-council-vertical .vertical-leadership-tree{
+  position:relative;
+  z-index:1;
+}
+</style>
+
+</body>
+
+</html>

@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    <%= organisation.name %> | GCoEAGymkhana GCOEA
+  </title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/fx.css">
+  <link rel="stylesheet" href="/css/homepage.css">
+  <script src="/js/icons.js" defer></script>
+  <script src="/js/fx.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    .organisation-bearers-panel {
+      overflow: hidden;
+      position: relative
+    }
+
+    .organisation-bearers-panel:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(212, 165, 72, .16), transparent 38%),
+        radial-gradient(ellipse at 88% 78%, rgba(58, 105, 153, .20), transparent 42%),
+        repeating-linear-gradient(135deg, rgba(225, 190, 112, .075) 0 1px, transparent 1px 34px),
+        repeating-linear-gradient(45deg, rgba(140, 166, 195, .055) 0 1px, transparent 1px 34px),
+        linear-gradient(135deg, #081322 0%, #101d30 52%, #0a1728 100%);
+      opacity: 1;
+    }
+    .organisation-bearers-panel:after {
+      content: ""; position: absolute; inset: 10px; pointer-events: none; z-index: 0;
+      border: 1px solid rgba(222, 185, 105, .24); border-radius: 22px;
+      background: repeating-linear-gradient(0deg, transparent 0 54px, rgba(255,255,255,.018) 55px 56px);
+    }
+    .organisation-bearers-panel > * { position: relative; z-index: 1; }
+
+    .bearer-stage {
+      position: relative;
+      margin-top: 26px;
+      padding: 6px 4px 4px
+    }
+
+    .bearer-secretary-wrap,
+    .bearer-joints-wrap {
+      position: relative;
+      z-index: 2
+    }
+
+    .bearer-section-label {
+      display: block;
+      margin: 0 0 12px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .2em;
+      color: #e45b52
+    }
+
+    .bearer-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, .75);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, .16);
+      isolation: isolate
+    }
+
+    .bearer-card-secretary {
+      width: min(330px, 88%);
+      margin: 0 auto
+    }
+
+    .bearer-card-joint {
+      width: 100%
+    }
+
+    .bearer-photo-wrap {
+      position: relative;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      background: linear-gradient(135deg, #e2e8f0, #cbd5e1)
+    }
+
+    .bearer-card-secretary .bearer-photo-wrap {
+      aspect-ratio: 4/4.7
+    }
+
+    .bearer-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      transition: transform .7s cubic-bezier(.2, .7, .2, 1), filter .7s ease
+    }
+
+    .bearer-photo-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(2, 6, 23, .92) 0%, rgba(2, 6, 23, .35) 34%, transparent 62%);
+      opacity: .08;
+      transition: opacity .45s ease
+    }
+
+    .bearer-hover-info {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 22px 20px;
+      color: #fff;
+      transform: translateY(22px);
+      opacity: 0;
+      transition: transform .45s cubic-bezier(.2, .7, .2, 1), opacity .45s ease
+    }
+
+    .bearer-hover-info span {
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: .18em;
+      color: #ffb0a9
+    }
+
+    .bearer-hover-info h3 {
+      margin: 6px 0 0;
+      font-size: 18px;
+      line-height: 1.2;
+      color: #fff;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, .4)
+    }
+
+    .bearer-card-secretary .bearer-hover-info h3 {
+      font-size: 22px
+    }
+
+    .bearer-card:hover .bearer-photo-wrap img {
+      transform: scale(1.07);
+      filter: saturate(1.08) contrast(1.03)
+    }
+
+    .bearer-card:hover .bearer-photo-shade {
+      opacity: 1
+    }
+
+    .bearer-card:hover .bearer-hover-info {
+      transform: translateY(0);
+      opacity: 1
+    }
+
+    .bearer-connector {
+      height: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1
+    }
+
+    .bearer-connector span {
+      display: block;
+      width: 1px;
+      height: 18px;
+      background: linear-gradient(to bottom, rgba(228, 91, 82, 0), rgba(228, 91, 82, .75))
+    }
+
+    .bearer-connector span:last-child {
+      background: linear-gradient(to bottom, rgba(228, 91, 82, .75), rgba(228, 91, 82, 0))
+    }
+
+    .bearer-connector i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #e45b52;
+      box-shadow: 0 0 0 5px rgba(228, 91, 82, .1), 0 0 20px rgba(228, 91, 82, .35)
+    }
+
+    .bearer-joints-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 620px;
+      margin: 0 auto
+    }
+
+    .bearer-joints-grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 900px
+    }
+
+    .bearer-joints-grid.one {
+      grid-template-columns: minmax(0, 300px);
+      justify-content: center
+    }
+
+    .bearer-empty {
+      padding: 30px;
+      text-align: center;
+      border: 1px dashed #cbd5e1;
+      border-radius: 16px;
+      color: #64748b
+    }
+
+    @media(max-width:700px) {
+      .bearer-card-secretary {
+        width: min(290px, 88%)
+      }
+
+      .bearer-joints-grid,
+      .bearer-joints-grid.three {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px
+      }
+
+      .bearer-card-joint .bearer-hover-info {
+        padding: 15px
+      }
+
+      .bearer-card-joint .bearer-hover-info h3 {
+        font-size: 15px
+      }
+    }
+
+    @media(max-width:460px) {
+
+      .bearer-joints-grid,
+      .bearer-joints-grid.three {
+        grid-template-columns: 1fr
+      }
+
+      .bearer-card-joint {
+        max-width: 280px;
+        margin: 0 auto;
+        width: 100%
+      }
+    }
+
+    .organisation-information-panel {
+      grid-column: 1 / -1;
+      position: relative;
+      overflow: hidden
+    }
+
+    .organisation-information-panel:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 8% 0, rgba(228, 91, 82, .08), transparent 28%), radial-gradient(circle at 92% 100%, rgba(15, 23, 42, .05), transparent 30%)
+    }
+
+    .org-info-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px
+    }
+
+    .org-info-card {
+      position: relative;
+      padding: 24px;
+      border: 1px solid rgba(148, 163, 184, .22);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .82);
+      box-shadow: 0 12px 35px rgba(15, 23, 42, .06)
+    }
+
+    .org-info-card-wide {
+      grid-column: 1 / -1
+    }
+
+    .org-info-kicker {
+      margin: 0 0 8px;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: .18em;
+      color: #e45b52;
+      text-transform: uppercase
+    }
+
+    .org-info-card h3 {
+      margin: 0 0 11px;
+      font-size: 20px;
+      line-height: 1.2;
+      color: #0f172a
+    }
+
+    .org-info-card p {
+      margin: 0;
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.8;
+      white-space: pre-line
+    }
+
+    .org-info-card .org-info-accent {
+      position: absolute;
+      top: 0;
+      left: 24px;
+      width: 42px;
+      height: 3px;
+      border-radius: 0 0 5px 5px;
+      background: #e45b52
+    }
+
+    .org-info-empty {
+      padding: 24px;
+      border-radius: 18px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      color: #64748b;
+      line-height: 1.7
+    }
+
+    .org-bearers-divider {
+      grid-column: 1 / -1
+    }
+
+    @media(max-width:800px) {
+      .org-info-grid {
+        grid-template-columns: 1fr
+      }
+
+      .org-info-card-wide {
+        grid-column: auto
+      }
+    }
+
+    .organisation-information-panel,
+    .organisation-media-panel {
+      grid-column: 1/-1
+    }
+
+    .org-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px
+    }
+
+    .org-info-card {
+      position: relative;
+      padding: 26px;
+      border: 1px solid rgba(15, 23, 42, .08);
+      border-radius: 22px;
+      background: linear-gradient(145deg, #fff, #f8fafc);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, .06);
+      overflow: hidden
+    }
+
+    .org-info-card-wide {
+      grid-column: 1/-1
+    }
+
+    .org-info-accent {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, #e45b52, #f2a29b)
+    }
+
+    .org-info-kicker {
+      margin: 0 0 8px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #e45b52
+    }
+
+    .org-info-card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: #0f172a
+    }
+
+    .org-info-card p:last-child {
+      margin: 0;
+      color: #475569;
+      line-height: 1.8;
+      white-space: pre-line
+    }
+
+    .org-media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px
+    }
+
+    .org-media-card {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(15, 23, 42, .08);
+      background: #f8fafc
+    }
+
+    .org-media-icon {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #fff;
+      font-weight: 900;
+      flex: 0 0 40px
+    }
+
+    .org-media-card strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #0f172a
+    }
+
+    .org-media-card p {
+      margin: 0;
+      color: #64748b;
+      line-height: 1.6;
+      white-space: pre-line;
+      word-break: break-word
+    }
+
+    .org-media-card a {
+      color: #c94f48;
+      text-decoration: none;
+      font-weight: 700
+    }
+
+    @media(max-width:760px) {
+
+      .org-info-grid,
+      .org-media-grid {
+        grid-template-columns: 1fr
+      }
+
+      .org-info-card-wide {
+        grid-column: auto
+      }
+    }
+  
+
+    /* Unified horizontal leadership layout for every club / committee */
+    .organisation-bearers-panel { overflow: hidden; }
+    .bearer-stage {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(22px, 4vw, 54px);
+      width: 100%;
+      max-width: 1120px;
+      margin: 30px auto 8px;
+      padding: 18px 12px 24px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212,165,38,.65) rgba(148,163,184,.12);
+    }
+    .bearer-secretary-wrap,
+    .bearer-joints-wrap {
+      position: relative;
+      z-index: 2;
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .bearer-section-label { display: none; }
+    /* Leadership cards stay in a clean horizontal row; no connecting arrows or lines. */
+    .bearer-connector,
+    .bearer-connector::before,
+    .bearer-connector::after {
+      display: none !important;
+      content: none !important;
+    }
+    .bearer-card,
+    .bearer-card-secretary,
+    .bearer-card-joint {
+      width: 218px;
+      min-height: 0;
+      margin: 0;
+      padding: 22px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      border-radius: 22px;
+      overflow: visible;
+      background: linear-gradient(155deg, #fff 0%, #f8fbff 100%);
+      border: 1px solid rgba(214,173,56,.35);
+      box-shadow: 0 14px 34px rgba(15,23,42,.10), inset 0 1px 0 rgba(255,255,255,.95);
+      transition: transform .25s ease, box-shadow .25s ease;
+      isolation: auto;
+    }
+    .bearer-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 42px rgba(15,23,42,.15), 0 0 0 3px rgba(214,173,56,.08);
+    }
+    .bearer-photo-wrap,
+    .bearer-card-secretary .bearer-photo-wrap {
+      width: 132px;
+      height: 132px;
+      aspect-ratio: 1 / 1;
+      flex: 0 0 132px;
+      margin: 0 auto 16px;
+      overflow: hidden;
+      border-radius: 50%;
+      border: 3px solid #d7b13e;
+      background: #eef2f7;
+      box-shadow: 0 8px 20px rgba(15,23,42,.16);
+    }
+    .bearer-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 28%;
+      transition: transform .45s ease;
+    }
+    .bearer-card:hover .bearer-photo-wrap img { transform: scale(1.06); filter: none; }
+    .bearer-photo-shade { display: none !important; }
+    .bearer-hover-info,
+    .bearer-card-secretary .bearer-hover-info {
+      position: static;
+      inset: auto;
+      width: 100%;
+      padding: 0;
+      color: #172033;
+      text-align: center;
+      transform: none;
+      opacity: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      background: transparent;
+      transition: none;
+    }
+    .bearer-hover-info span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 25px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      color: #755712;
+      background: linear-gradient(135deg, #f8e6a0, #d8b23f);
+      font-size: 9px;
+      line-height: 1.2;
+      font-weight: 900;
+      letter-spacing: .09em;
+    }
+    .bearer-hover-info h3,
+    .bearer-card-secretary .bearer-hover-info h3 {
+      margin: 2px 0 0;
+      color: #172033;
+      font-size: 16px;
+      line-height: 1.35;
+      font-weight: 800;
+      text-shadow: none;
+      overflow-wrap: anywhere;
+    }
+    .bearer-joints-grid,
+    .bearer-joints-grid.three,
+    .bearer-joints-grid.one {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      justify-content: center;
+      gap: 22px;
+      width: max-content;
+      max-width: none;
+      margin: 0;
+    }
+    .bearer-card-joint { flex: 0 0 218px; }
+    @media (max-width: 760px) {
+      .bearer-stage { justify-content: flex-start; gap: 22px; padding: 16px 8px 22px; }
+      .bearer-card, .bearer-card-secretary, .bearer-card-joint { width: 194px; }
+      .bearer-joints-grid, .bearer-joints-grid.three, .bearer-joints-grid.one { gap: 16px; }
+      .bearer-card-joint { flex-basis: 194px; }
+      .bearer-photo-wrap, .bearer-card-secretary .bearer-photo-wrap { width: 118px; height: 118px; flex-basis: 118px; }
+      .bearer-connector { flex-basis: 32px; width: 32px; }
+    }
+
+
+    /* Mobile: club / committee leadership becomes a clean vertical stack */
+    @media (max-width: 760px) {
+      .bearer-stage {
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 22px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+        overflow-y: visible !important;
+        padding: 18px 12px 24px !important;
+      }
+      .bearer-secretary-wrap,
+      .bearer-joints-wrap {
+        width: 100% !important;
+        flex: 0 0 auto !important;
+      }
+      .bearer-card,
+      .bearer-card-secretary,
+      .bearer-card-joint {
+        width: min(100%, 320px) !important;
+        max-width: 320px !important;
+        margin: 0 auto !important;
+      }
+      .bearer-joints-grid,
+      .bearer-joints-grid.three,
+      .bearer-joints-grid.one {
+        width: 100% !important;
+        max-width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 18px !important;
+      }
+      .bearer-card-joint { flex: 0 0 auto !important; }
+      .bearer-photo-wrap,
+      .bearer-card-secretary .bearer-photo-wrap {
+        width: 116px !important;
+        height: 116px !important;
+        flex-basis: 116px !important;
+      }
+    }
+
+
+    /* Final leadership layout: full-width section and visible identity below circular portraits. */
+    .organisation-bearers-panel {
+      grid-column: 1 / -1 !important; width: 100% !important;
+      max-width: none !important; min-width: 0 !important;
+    }
+    .organisation-bearers-panel .bearer-stage {
+      width: 100% !important; max-width: none !important; box-sizing: border-box !important;
+      overflow-x: auto !important; overflow-y: visible !important;
+      justify-content: center !important; gap: clamp(28px, 4vw, 64px) !important;
+      padding: 22px 20px 30px !important;
+    }
+    .organisation-bearers-panel .bearer-card,
+    .organisation-bearers-panel .bearer-card-secretary,
+    .organisation-bearers-panel .bearer-card-joint {
+      width: 230px !important; min-width: 230px !important; min-height: 270px !important;
+      height: auto !important; padding: 22px 16px 24px !important; overflow: visible !important;
+    }
+    .organisation-bearers-panel .bearer-photo-wrap,
+    .organisation-bearers-panel .bearer-card-secretary .bearer-photo-wrap {
+      width: 100% !important; height: auto !important; min-height: 0 !important;
+      aspect-ratio: auto !important; flex: 0 0 auto !important;
+      display: flex !important; flex-direction: column !important; align-items: center !important;
+      justify-content: flex-start !important; gap: 14px !important; margin: 0 !important;
+      padding: 0 !important; overflow: visible !important; border: 0 !important;
+      border-radius: 0 !important; background: transparent !important; box-shadow: none !important;
+    }
+    .organisation-bearers-panel .bearer-photo-wrap img {
+      display: block !important; width: 132px !important; height: 132px !important;
+      min-width: 132px !important; min-height: 132px !important; max-width: 132px !important;
+      max-height: 132px !important; aspect-ratio: 1 / 1 !important; object-fit: cover !important;
+      object-position: center 28% !important; border: 3px solid #d7b13e !important;
+      border-radius: 50% !important; box-shadow: 0 8px 20px rgba(15,23,42,.16) !important;
+    }
+    .organisation-bearers-panel .bearer-photo-shade { display: none !important; }
+    .organisation-bearers-panel .bearer-hover-info,
+    .organisation-bearers-panel .bearer-card-secretary .bearer-hover-info {
+      position: static !important; inset: auto !important; display: flex !important;
+      width: 100% !important; padding: 0 !important; margin: 0 !important;
+      flex-direction: column !important; align-items: center !important;
+      justify-content: flex-start !important; gap: 9px !important; color: #172033 !important;
+      text-align: center !important; opacity: 1 !important; visibility: visible !important;
+      transform: none !important; background: transparent !important;
+    }
+    .organisation-bearers-panel .bearer-hover-info span {
+      display: inline-flex !important; max-width: 100% !important; white-space: normal !important;
+      text-align: center !important; line-height: 1.35 !important;
+    }
+    .organisation-bearers-panel .bearer-hover-info h3 {
+      display: block !important; width: 100% !important; margin: 2px 0 0 !important;
+      color: #172033 !important; font-size: 16px !important; line-height: 1.4 !important;
+      font-weight: 800 !important; overflow-wrap: anywhere !important; text-shadow: none !important;
+    }
+    .organisation-bearers-panel .bearer-joints-grid,
+    .organisation-bearers-panel .bearer-joints-grid.one,
+    .organisation-bearers-panel .bearer-joints-grid.three {
+      width: max-content !important; max-width: none !important; gap: 24px !important;
+      flex-wrap: nowrap !important; justify-content: center !important;
+    }
+    @media (max-width: 760px) {
+      .organisation-bearers-panel .bearer-stage {
+        flex-direction: column !important; align-items: center !important;
+        justify-content: flex-start !important; gap: 24px !important;
+        overflow: visible !important; padding: 18px 10px 24px !important;
+      }
+      .organisation-bearers-panel .bearer-secretary-wrap,
+      .organisation-bearers-panel .bearer-joints-wrap { width: 100% !important; max-width: 100% !important; }
+      .organisation-bearers-panel .bearer-joints-grid,
+      .organisation-bearers-panel .bearer-joints-grid.one,
+      .organisation-bearers-panel .bearer-joints-grid.three {
+        width: 100% !important; max-width: 100% !important; flex-direction: column !important;
+        align-items: center !important; gap: 18px !important;
+      }
+      .organisation-bearers-panel .bearer-card,
+      .organisation-bearers-panel .bearer-card-secretary,
+      .organisation-bearers-panel .bearer-card-joint {
+        width: min(100%, 320px) !important; min-width: 0 !important;
+        max-width: 320px !important; min-height: 250px !important; margin: 0 auto !important;
+      }
+      .organisation-bearers-panel .bearer-photo-wrap img {
+        width: 124px !important; height: 124px !important; min-width: 124px !important;
+        min-height: 124px !important; max-width: 124px !important; max-height: 124px !important;
+      }
+    }
+
+
+    /* Improved contrast for the official leadership heading and decorative panel pattern. */
+    .organisation-bearers-panel .organisation-panel-heading,
+    .organisation-bearers-panel .organisation-panel-heading > div {
+      position: relative;
+      z-index: 2;
+    }
+    .organisation-bearers-panel .organisation-panel-heading p {
+      color: #f2c96f !important;
+      text-shadow: 0 1px 8px rgba(0,0,0,.55);
+      font-weight: 900 !important;
+      letter-spacing: .16em;
+    }
+    .organisation-bearers-panel .organisation-panel-heading h2 {
+      color: #ffffff !important;
+      text-shadow: 0 2px 12px rgba(0,0,0,.65);
+      font-weight: 800 !important;
+    }
+    .organisation-bearers-panel:before {
+      background:
+        radial-gradient(ellipse at 12% 18%, rgba(212, 165, 72, .22), transparent 38%),
+        radial-gradient(ellipse at 88% 78%, rgba(58, 105, 153, .28), transparent 42%),
+        repeating-linear-gradient(135deg, rgba(239, 202, 122, .16) 0 1.2px, transparent 1.2px 30px),
+        repeating-linear-gradient(45deg, rgba(171, 198, 228, .13) 0 1.2px, transparent 1.2px 30px),
+        linear-gradient(135deg, #081322 0%, #101d30 52%, #0a1728 100%) !important;
+    }
+    .organisation-bearers-panel:after {
+      border-color: rgba(235, 199, 120, .38) !important;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 54px, rgba(255,255,255,.035) 55px 56px) !important;
+    }
+    .org-social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .org-media-card .org-social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 42px;
+      padding: 9px 15px;
+      border: 1px solid rgba(201, 79, 72, .22);
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fff7ed, #fff);
+      color: #a93632 !important;
+      text-decoration: none !important;
+      font-weight: 800;
+      font-size: 13px;
+      line-height: 1.2;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, .07);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .org-media-card .org-social-link span {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: #a93632;
+      color: #fff;
+      font-size: 10px;
+      letter-spacing: .04em;
+    }
+    .org-media-card .org-social-link:hover {
+      transform: translateY(-2px);
+      background: #fff;
+      box-shadow: 0 9px 20px rgba(15, 23, 42, .12);
+    }
+    @media(max-width:520px) {
+      .org-social-links { flex-direction: column; align-items: stretch; }
+      .org-media-card .org-social-link { width: 100%; box-sizing: border-box; }
+    }
+
+  </style>
+
+<style id="cc-particles-layer">body{background:linear-gradient(135deg,#f8fbff,#eef7f7 55%,#faf7ff)!important}#cc-particles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}body>*:not(#cc-particles){position:relative;z-index:1}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/site-footer.css?v=cinzel-fix-20261205">
+<link rel="stylesheet" href="/css/site-navbar.css">
+</head>
+
+<body class="organisation-page-body footer-cinzel-page">
+  <% const organisationLogoBySlug = {
+    'g-natraj-dance-club': 'https://res.cloudinary.com/tftyt9d0/image/upload/v1796352574/gnatraj.png',
+    'abhimanch-drama-club': 'https://res.cloudinary.com/tftyt9d0/image/upload/v1796352745/abhimanch_logo_-_Adwait_Pimpalgaonkar.png',
+    'kalangan-the-art-club': 'https://res.cloudinary.com/tftyt9d0/image/upload/v1792490249/%E0%A4%95%E0%A4%B2%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A4%A3_logo_-_Ayush_Navghare.png',
+    'swaralay-music-club': 'https://res.cloudinary.com/tftyt9d0/image/upload/v1792490213/225026cb-28db-4cc2-8b23-75d206c3e393_-_prajwal.jpg',
+    'mudliyar-trophy': 'https://res.cloudinary.com/tftyt9d0/image/upload/v1796352675/IMG-20261020-WA0009_-_Prathmesh_Gugale.jpg',
+    'magazine-committee': 'https://res.cloudinary.com/tftyt9d0/image/upload/v1796310871/OIP_-_Nirbhay_Rathod.webp',
+    'nss': 'https://res.cloudinary.com/tftyt9d0/image/upload/v1792492442/3549526ecb3bb855e45ddde81cdf92f4_-_Ashwajit_Dahiwade.png',
+    'ncc': 'https://res.cloudinary.com/tftyt9d0/image/upload/v1792492434/images_-_Raavi_Khakse.png',
+    'avishkar-trophy': 'https://res.cloudinary.com/tftyt9d0/image/upload/v1792490293/file_00000000e38882119cfc4adbc027154f_-_Rohansinh_Chouhan.png'
+  }; const organisationLogo = organisationLogoBySlug[slug] || 'https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'; %>
+  <%- include("partials/site-navbar") %>
+  <main class="organisation-page-main">
+    <nav class="organisation-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a
+        href="/gymkhana">Explore Gymkhana</a><span>›</span><span>
+        <%= organisation.name %>
+      </span></nav>
+    <section class="organisation-hero-card">
+      <div class="organisation-hero-copy"><span class="organisation-official-pill"><span></span> GCOEA CAMPUS
+          DIRECTORY</span>
+        <p class="organisation-category">
+          <%= organisation.category %> · <%= organisation.type %>
+        </p>
+        <h1>
+          <%= organisation.name %>
+        </h1>
+        <p class="organisation-hero-description">
+          <%= organisation.description %>
+        </p>
+        <div class="organisation-hero-actions"><a href="/gymkhana" class="organisation-primary-action"><i
+              data-i="arrow-left"></i> All organisations</a>
+          <a href="/recruitment" class="organisation-primary-action"><i data-i="user"></i> Explore recruitment</a><span class="organisation-record-status"><span></span> Student information page</span>
+        </div>
+      </div>
+      <div class="organisation-hero-art" aria-hidden="true">
+        <div class="organisation-art-orbit orbit-one"></div>
+        <div class="organisation-art-orbit orbit-two"></div>
+        <div class="organisation-art-icon"><img class="organisation-hero-logo" src="<%= organisationLogo %>" alt="<%= organisation.name %> logo" loading="eager" onerror="this.onerror=null;this.src='https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png'"></div><span class="organisation-art-caption">CAMPUS · COMMUNITY · OPPORTUNITY</span>
+      </div>
+    </section>
+    <% const campusKey=String(organisation.name || '' ).toLowerCase().replace(/[^a-z0-9]/g, '' ); %>
+
+      <div class="organisation-content-grid">
+        <section class="organisation-panel organisation-information-panel">
+          <div class="organisation-panel-heading">
+            <span class="organisation-panel-icon"><i data-i="book-open"></i></span>
+            <div>
+              <p>THE STORY BEHIND THE ORGANISATION</p>
+              <h2>Discover <%= organisation.name %>
+              </h2>
+            </div>
+          </div>
+          <div class="org-info-grid">
+            <% if (campusKey==="sportscouncil") { %>
+              <div class="org-info-card org-info-card-wide sports-council-kct-incharges">
+                <span class="org-info-accent"></span>
+                <div class="sports-council-kct-grid">
+                  <article class="sports-council-kct-person">
+                    <div class="sports-council-kct-photo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/c_thumb,g_face,w_360,h_480,z_0.7/v1796442483/ppbedekar.jpg" alt="Dr. P. P. Bedekar" loading="lazy"></div>
+                    <h4>Dr. P. P. Bedekar</h4>
+                    <span>GCT INCHARGE</span>
+                  </article>
+                  <article class="sports-council-kct-person">
+                    <div class="sports-council-kct-photo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1796464721/baile.jpg" alt="Prof. A. K. Baile" loading="lazy"></div>
+                    <h4>Prof. A. K. Baile</h4>
+                    <span>GCT INCHARGE</span>
+                  </article>
+                  <article class="sports-council-kct-person">
+                    <div class="sports-council-kct-photo"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1796464541/ambhore_madam.jpg" alt="Dr. A. P. Ambhore" loading="lazy"></div>
+                    <h4>Dr. A. P. Ambhore</h4>
+                    <span>GCT INCHARGE</span>
+                  </article>
+                </div>
+              </div>
+            <% } else if (campusKey==="gymkhana") { %>
+<div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span><p class="org-info-kicker">History &amp; Journey</p><h3>Our journey</h3>
+<p>The Gymkhana of Government College of Engineering, Amravati (GCoEA), has played a significant role in promoting sports, cultural activities, personality development, and student engagement beyond academics. It serves as the central platform for coordinating student activities and providing opportunities for students to explore their talents and interests.</p>
+<p>Over the years, it has organized major institutional events including the GCOEA Champions Trophy (GCT), the Annual Social Gathering – Zenith, and the Mudliyar Trophy, while encouraging participation in inter-collegiate university-level sports tournaments and youth festivals. The formal establishment of four cultural clubs — Music, Dance, Art and Drama — in September 2023 was an important milestone.</p></div>
+<div class="org-info-card"><span class="org-info-accent"></span><p class="org-info-kicker">About</p><h3>Who we are</h3><p>The Gymkhana is the central student activity body of GCoEA, responsible for promoting and coordinating extracurricular, cultural, sports, and personality development activities. Through its councils, committees, and student organisations, it encourages students to participate, lead, collaborate, and excel beyond academics.</p></div>
+<div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span><p class="org-info-kicker">Activities, Events &amp; Achievements</p><h3>What we do</h3>
+<p><strong>GCOEA Champions Trophy (GCT):</strong> Annual inter-departmental sports tournament involving all seven departments, featuring Cricket, Football, Handball, Basketball, Volleyball, Athletics, Badminton, Table Tennis, Chess, Carrom, Kabaddi, Kho-Kho and other sporting disciplines.</p>
+<p><strong>Annual Social Gathering – Zenith:</strong> Annual cultural festival featuring cultural days, dance, drama, music, performances, competitions, and entertainment activities. Zenith 2025 was organized under the theme <em>Virasat: The Cosmic Saga</em>.</p>
+<p><strong>Mudliyar Trophy:</strong> Personality development competition featuring Debate, Spell Bee, Elocution, Extempore, Poem Writing, Meme Making, and Quote Making.</p>
+<p><strong>Other initiatives:</strong> University Youth Festival participation, inter-collegiate sports, support for G-Natraj, Abhimanch, Kalangan and Swaralay, Technorun Marathon, tree plantation drives, Meri Mati Mera Desh, special enrollment camps, and observance of national festivals and Jayantis.</p>
+<p><strong>Notable achievements:</strong> GCT 2024 — Electronics and Telecommunication Engineering secured Winner, with Computer Science Engineering as Runner-up. GCT 2025 — Computer Science Engineering secured Winner, with Mechanical Engineering as Runner-up. Students received University Colour Coats in Basketball, Chess, Swimming, Table Tennis and Taekwondo. Youth Festival 2025 included prize-winning performances in Western Vocal Solo, Western Group Song and Mime; Gauri Laddha received a Colour Coat in Qawwali. Kalangan, Abhimanch and Music Club also recorded competition achievements.</p></div>
+<div class="org-info-card"><span class="org-info-accent"></span><p class="org-info-kicker">Why Join?</p><h3>Why students should join</h3><p>Being a part of the Gymkhana helps students discover their interests, develop their talents, and gain valuable experiences beyond the classroom. Students build leadership, teamwork, communication, event management, coordination, problem-solving, and decision-making skills through sports, cultural festivals, creative competitions, literary activities, and institutional initiatives.</p></div>
+<div class="org-info-card"><span class="org-info-accent"></span><p class="org-info-kicker">A Message to New Students</p><h3>Your next chapter starts here</h3><p>College life is not just about classrooms, lectures, and examinations — it is also about discovering who you are, exploring your interests, and creating memories that last a lifetime! The Gymkhana welcomes every student to participate, showcase their talent, take on new challenges, and contribute to the spirit of GCoEA. Your talent deserves a platform, your passion deserves an opportunity, and your journey deserves to be remembered!</p></div>
+<div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span><p class="org-info-kicker">More to Explore</p><h3>What else we want you to know</h3><p>The Gymkhana continues to build an engaging, inclusive, and dynamic campus environment through its councils, committees, and cultural clubs. It aims to introduce new opportunities, strengthen existing initiatives, and encourage wider participation in sports, arts, culture, creativity, and social activities. GCT, Zenith, and Mudliyar Trophy remain important highlights of campus life, while university-level and inter-collegiate participation brings recognition to GCoEA.</p></div>
+<% } else if (campusKey==="theasgzenith") { %>
+<div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span><p class="org-info-kicker">History &amp; Journey</p><h3>Our journey</h3><p>The ASG Zenith, the Annual Cultural Fest of GCoEA, is a vibrant platform for students to showcase artistic talents, celebrate cultural diversity, and create memorable experiences beyond academics.</p><p>The Zenith Annual Cultural Fest 2024–25 was organised under the theme <strong>“A Celebration of Talent and Togetherness.”</strong> Celebrations began on 12th December 2024 with themed Pre-Zenith Days, followed by the main festival on 23rd, 24th and 26th December 2024. Students from all seven departments participated in dance, drama, music, entertainment, competitions, Zenith Expressions, and Aura of Arts Phase I.</p></div>
+<div class="org-info-card"><span class="org-info-accent"></span><p class="org-info-kicker">About</p><h3>Who we are</h3><p>The ASG Zenith and Youth Festival is the cultural platform of GCoEA, dedicated to promoting creativity, artistic expression, and student participation. It provides opportunities to explore talents in dance, drama, music, entertainment, and other performing arts while encouraging collaboration across departments.</p></div>
+<div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span><p class="org-info-kicker">Activities, Events &amp; Achievements</p><h3>What we do</h3>
+<p><strong>Pre-Zenith Days (12th–19th December 2024):</strong> Denim Day (12 December), Black Day (13 December), Mismatch Day and Halloween Day (14 December), Scavenger Hunt under Zenith Expressions (15 December), Capture the Flag (16 December), Bollywood Day (17 December), and Traditional Day (19 December).</p>
+<p><strong>Inauguration and Aura of Arts:</strong> The Zenith inauguration was held at the ENTC Department with the official poster release and a performance of the Zenith theme song by the Music Club. Aura of Arts Phase I was inaugurated through a symbolic handprint activity involving faculty and students.</p>
+<p><strong>Day 1 – 23rd December 2024:</strong> Inauguration Ceremony, Non-Departmental Dance, Departmental Drama featuring all seven departments, Rosetime and Fishpond, Sugam Sangeet, and Spirit of GCoEA Dance.</p>
+<p><strong>Day 2 – 24th December 2024:</strong> Departmental Dance, Mime, Skit and Mimicry (including “Chuglatvadi”), an NSS-supported expert talk on blood donation by Irwin Hospital representatives, Prize Distribution Ceremony, Mirza Express by Dr. Mirza, Drama of GCoEA (“Geetant”), and Variety Entertainment.</p>
+<p><strong>Day 3 – 26th December 2024:</strong> Alumni Meet and Prize Distribution, graced by IAS Smt. Prerna Deshbhratar, Hon. Er. Kiran Patulkar, and Hon. Er. Vijay Dhote. The festival concluded by celebrating creativity, teamwork, and the spirit of GCoEA.</p>
+<p><strong>Notable highlights:</strong> Successful three-day festival, participation from all seven departments, Zenith Expressions activities, inauguration of Aura of Arts Phase I, and recognition of student achievements through the Prize Distribution Ceremony.</p></div>
+<div class="org-info-card"><span class="org-info-accent"></span><p class="org-info-kicker">Why Join?</p><h3>Why students should join</h3><p>Zenith gives students opportunities to explore creativity, showcase their talents, and gain practical experience in organising cultural events. Students can develop leadership, teamwork, communication, coordination, event management, stage performance, and problem-solving skills while collaborating with peers across departments.</p></div>
+<div class="org-info-card"><span class="org-info-accent"></span><p class="org-info-kicker">A Message to New Students</p><h3>Your next chapter starts here</h3><p>College life is also about discovering your talents, expressing yourself, and creating memories that stay with you forever! Whether you love dancing, singing, acting, entertaining an audience, or organising events, Zenith welcomes you. Come forward, participate, collaborate, and make your college life unforgettable. Your talent deserves a stage, your creativity deserves an audience, and your memories deserve a celebration!</p></div>
+<div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span><p class="org-info-kicker">More to Explore</p><h3>What else we want you to know</h3><p>Zenith continues to provide a platform for students to celebrate creativity, cultural diversity, and togetherness. From themed Pre-Zenith Days and departmental competitions to cultural performances, musical evenings, theatrical presentations, and entertainment activities, every edition aims to make campus life more engaging and memorable. Zenith Expressions and Aura of Arts encourage students to explore different forms of creativity beyond conventional cultural performances.</p></div>
+<% } else if (campusKey==="nss" ) { %>
+              <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                <p class="org-info-kicker">About</p>
+                <h3>Who we are</h3>
+                <p>NSS GCOEA carries the motto “Not Me But You,” reflecting its commitment to putting community and
+                  service before self. It gives students an opportunity to contribute to society while developing
+                  empathy, responsibility, leadership, and teamwork.</p>
+              </div>
+              <div class="org-info-card"><span class="org-info-accent"></span>
+                <p class="org-info-kicker">History &amp; Journey</p>
+                <h3>Our journey</h3>
+                <p>NSS GCOEA serves as the National Service Scheme unit of Government College of Engineering, Amravati,
+                  working with communities in both urban and rural areas. The unit focuses on service, civic
+                  responsibility, teamwork, and meaningful student participation.</p>
+              </div>
+              <div class="org-info-card"><span class="org-info-accent"></span>
+                <p class="org-info-kicker">Activities, Events &amp; Achievements</p>
+                <h3>What we do</h3>
+                <p>The unit conducts initiatives such as residential camps and blood donation camps, along with
+                  community-oriented activities designed to encourage students to actively participate in social
+                  service.</p>
+              </div>
+              <div class="org-info-card"><span class="org-info-accent"></span>
+                <p class="org-info-kicker">Why Join?</p>
+                <h3>Why students should join</h3>
+                <p>NSS gives students practical experience in teamwork, coordination, social service, and working with
+                  large groups. It helps volunteers understand community needs, develop leadership skills, and become
+                  more responsible and socially aware citizens.</p>
+              </div>
+              <div class="org-info-card"><span class="org-info-accent"></span>
+                <p class="org-info-kicker">A Message to New Students</p>
+                <h3>Your next chapter starts here</h3>
+                <p>Hello everyone! We strongly encourage students from every year to become part of the official NSS
+                  unit of GCOEA. It is an opportunity to serve society, work with your fellow students, learn through
+                  real experiences, and create memories that go beyond the classroom.</p>
+              </div>
+              <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                <p class="org-info-kicker">More to Explore</p>
+                <h3>What else we want you to know</h3>
+                <p>NSS continues to create opportunities for students to contribute meaningfully to society. More
+                  initiatives and updates will be shared with students as the unit&#x27;s activities progress.</p>
+              </div>
+              <% } else if (campusKey==="avishkartrophy" ) { %>
+                <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                  <p class="org-info-kicker">About</p>
+                  <h3>Who we are</h3>
+                  <p>Aavishkar GCOEA encourages students to explore research, innovation, and problem-solving through
+                    ideas that can grow into meaningful projects and solutions. The committee aims to build a strong
+                    research-oriented environment supported by mentorship, collaboration, and practical exposure.</p>
+                </div>
+                <div class="org-info-card"><span class="org-info-accent"></span>
+                  <p class="org-info-kicker">History &amp; Journey</p>
+                  <h3>Our journey</h3>
+                  <p>Aavishkar is a university-level platform for research and innovation. At GCOEA, the committee is
+                    working to strengthen the culture of research, innovation, scientific thinking, and student-led
+                    ideas.</p>
+                </div>
+                <div class="org-info-card"><span class="org-info-accent"></span>
+                  <p class="org-info-kicker">Activities, Events &amp; Achievements</p>
+                  <h3>What we do</h3>
+                  <p>The committee promotes research-orientation sessions, idea-pitching competitions, project
+                    exhibitions, innovation activities, and opportunities for students to present and develop their
+                    ideas. Its initiatives are designed to connect curiosity with experimentation and practical
+                    problem-solving.</p>
+                </div>
+                <div class="org-info-card"><span class="org-info-accent"></span>
+                  <p class="org-info-kicker">Why Join?</p>
+                  <h3>Why students should join</h3>
+                  <p>Students can develop research, innovation, problem-solving, teamwork, leadership, and
+                    project-management skills. Aavishkar also provides a platform to turn ideas into projects, interact
+                    with like-minded students, and gain exposure to a university-level innovation ecosystem.</p>
+                </div>
+                <div class="org-info-card"><span class="org-info-accent"></span>
+                  <p class="org-info-kicker">A Message to New Students</p>
+                  <h3>Your next chapter starts here</h3>
+                  <p>Have an idea that can make a difference? 🔬💡 Aavishkar is your platform to explore, experiment,
+                    innovate, and turn your ideas into impactful solutions. Bring your curiosity, work on your idea, and
+                    take the first step toward creating something meaningful.</p>
+                </div>
+                <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                  <p class="org-info-kicker">More to Explore</p>
+                  <h3>What else we want you to know</h3>
+                  <p>Aavishkar GCOEA aims to build a sustainable research and innovation ecosystem through structured
+                    initiatives, faculty mentorship, interdisciplinary collaboration, and stronger opportunities for
+                    students to showcase their work.</p>
+                </div>
+                <% } else if (campusKey==="receptionandprizedistribution" ) { %>
+                  <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                    <p class="org-info-kicker">About</p>
+                    <h3>Who we are</h3>
+                    <p>The Prize Distribution and Reception Committee is responsible for supporting prize distribution
+                      ceremonies, recognising student achievements, coordinating event formalities, and helping create a
+                      professional experience for guests and participants.</p>
+                  </div>
+                  <div class="org-info-card"><span class="org-info-accent"></span>
+                    <p class="org-info-kicker">History &amp; Journey</p>
+                    <h3>Our journey</h3>
+                    <p>The committee is part of the Gymkhana Council and focuses on making official ceremonies and
+                      student recognition programmes smooth, organised, and welcoming.</p>
+                  </div>
+                  <div class="org-info-card"><span class="org-info-accent"></span>
+                    <p class="org-info-kicker">Activities, Events &amp; Achievements</p>
+                    <h3>What we do</h3>
+                    <p>The committee contributes to reception arrangements, prize distribution ceremonies, coordination,
+                      event management, and other formal responsibilities connected with Gymkhana programmes.</p>
+                  </div>
+                  <div class="org-info-card"><span class="org-info-accent"></span>
+                    <p class="org-info-kicker">Why Join?</p>
+                    <h3>Why students should join</h3>
+                    <p>Students gain practical experience in leadership, communication, teamwork, event management,
+                      coordination, and problem-solving while working behind important college functions and ceremonies.
+                    </p>
+                  </div>
+                  <div class="org-info-card"><span class="org-info-accent"></span>
+                    <p class="org-info-kicker">A Message to New Students</p>
+                    <h3>Your next chapter starts here</h3>
+                    <p>✨ Want to be part of something meaningful? Join the Prize Distribution and Reception Committee of
+                      the Gymkhana Council and experience how successful college events come together behind the scenes.
+                      Learn, coordinate, contribute, and be part of moments that celebrate student achievement.</p>
+                  </div>
+                  <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                    <p class="org-info-kicker">More to Explore</p>
+                    <h3>What else we want you to know</h3>
+                    <p>The committee offers students an opportunity to develop professional event-management skills
+                      while contributing to the smooth execution of important college programmes.</p>
+                  </div>
+                  <% } else if (campusKey==="hobbycenter" ) { %>
+                    <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                      <p class="org-info-kicker">About</p>
+                      <h3>Who we are</h3>
+                      <p>The Hobby Centre provides a platform for students to explore hobbies, discover new interests,
+                        and express themselves through extracurricular, creative, cultural, and recreational activities.
+                        Its goal is to create an inclusive environment where students can learn, experiment, and connect
+                        with others who share their interests.</p>
+                    </div>
+                    <div class="org-info-card"><span class="org-info-accent"></span>
+                      <p class="org-info-kicker">History &amp; Journey</p>
+                      <h3>Our journey</h3>
+                      <p>The Hobby Centre is a newly introduced initiative under the Gymkhana of Government College of
+                        Engineering, Amravati, created to give students a dedicated space to explore interests beyond
+                        academics. It focuses on discovering talent, encouraging creativity, and making college life
+                        more engaging.</p>
+                    </div>
+                    <div class="org-info-card"><span class="org-info-accent"></span>
+                      <p class="org-info-kicker">Activities, Events &amp; Achievements</p>
+                      <h3>What we do</h3>
+                      <p>The centre encourages participation in extracurricular activities, creative events, cultural
+                        programmes, competitions, and hobby-based initiatives. It aims to create opportunities for
+                        students to try something new and turn personal interests into meaningful experiences.</p>
+                    </div>
+                    <div class="org-info-card"><span class="org-info-accent"></span>
+                      <p class="org-info-kicker">Why Join?</p>
+                      <h3>Why students should join</h3>
+                      <p>Joining the Hobby Centre allows students to explore their passions, discover new interests,
+                        build confidence, and make the most of their college experience. It also encourages creativity,
+                        collaboration, self-expression, and a healthy balance beyond academics.</p>
+                    </div>
+                    <div class="org-info-card"><span class="org-info-accent"></span>
+                      <p class="org-info-kicker">A Message to New Students</p>
+                      <h3>Your next chapter starts here</h3>
+                      <p>Your hobby is your opportunity to shine! College is not only about books, lectures, and
+                        examinations—it is also about discovering who you are and what you enjoy. Explore your
+                        interests, meet people with similar passions, and give yourself the freedom to learn something
+                        new.</p>
+                    </div>
+                    <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                      <p class="org-info-kicker">More to Explore</p>
+                      <h3>What else we want you to know</h3>
+                      <p>The Hobby Centre believes every hobby can inspire creativity, build confidence, and bring
+                        people together. It aims to create a lively community where students can explore interests
+                        freely and discover talents they may not have known they had.</p>
+                    </div>
+                    <% } else if (campusKey==="newslettercommittee" ) { %>
+                      <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                        <p class="org-info-kicker">About</p>
+                        <h3>Who we are</h3>
+                        <p>The committee documents institutional activities, celebrates student and college
+                          achievements, and communicates important stories and highlights through newsletters. It
+                          combines writing, editorial work, design, documentation, and creative storytelling to preserve
+                          the college&#x27;s journey.</p>
+                      </div>
+                      <div class="org-info-card"><span class="org-info-accent"></span>
+                        <p class="org-info-kicker">History &amp; Journey</p>
+                        <h3>Our journey</h3>
+                        <p>The Newsletter Committee of Government College of Engineering, Amravati, serves as a platform
+                          for documenting and celebrating the academic, extracurricular, and institutional journey of
+                          the college. It brings together students interested in writing, editing, design, and
+                          communication.</p>
+                      </div>
+                      <div class="org-info-card"><span class="org-info-accent"></span>
+                        <p class="org-info-kicker">Activities, Events &amp; Achievements</p>
+                        <h3>What we do</h3>
+                        <p>The committee works on the compilation and publication of institutional newsletters, coverage
+                          of academic and extracurricular activities, documentation of achievements, and presentation of
+                          campus stories in an engaging format.</p>
+                      </div>
+                      <div class="org-info-card"><span class="org-info-accent"></span>
+                        <p class="org-info-kicker">Why Join?</p>
+                        <h3>Why students should join</h3>
+                        <p>Students can strengthen their writing, communication, editorial, design, documentation, and
+                          creative skills while gaining practical experience in producing content for an institutional
+                          audience. It is a strong platform for students who enjoy storytelling and media.</p>
+                      </div>
+                      <div class="org-info-card"><span class="org-info-accent"></span>
+                        <p class="org-info-kicker">A Message to New Students</p>
+                        <h3>Your next chapter starts here</h3>
+                        <p>Welcome to GCOEA! The Newsletter Committee invites you to explore your creativity, share your
+                          ideas, and become part of the team that documents the moments, achievements, and stories that
+                          make campus life memorable.</p>
+                      </div>
+                      <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                        <p class="org-info-kicker">More to Explore</p>
+                        <h3>What else we want you to know</h3>
+                        <p>The committee provides students with an opportunity to turn campus experiences into stories
+                          and create a lasting record of the institution&#x27;s academic, cultural, and extracurricular
+                          journey.</p>
+                      </div>
+                      <% } else if (campusKey==="groundpreparationandmaintenance" ) { %>
+                        <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                          <p class="org-info-kicker">About</p>
+                          <h3>Who we are</h3>
+                          <p>Ground Preparation &amp; Maintenance plays an important operational role in ensuring that
+                            activity areas are prepared, organised, and maintained for smooth execution of college
+                            programmes.</p>
+                        </div>
+                        <div class="org-info-card"><span class="org-info-accent"></span>
+                          <p class="org-info-kicker">History &amp; Journey</p>
+                          <h3>Our journey</h3>
+                          <p>The committee supports the preparation and maintenance of grounds and spaces required for
+                            Gymkhana activities and student events.</p>
+                        </div>
+                        <div class="org-info-card"><span class="org-info-accent"></span>
+                          <p class="org-info-kicker">Activities, Events &amp; Achievements</p>
+                          <h3>What we do</h3>
+                          <p>The committee contributes to ground preparation, event-area arrangements, maintenance,
+                            coordination, and other on-ground responsibilities required for Gymkhana activities.</p>
+                        </div>
+                        <div class="org-info-card"><span class="org-info-accent"></span>
+                          <p class="org-info-kicker">Why Join?</p>
+                          <h3>Why students should join</h3>
+                          <p>Students can develop teamwork, coordination, responsibility, planning, and practical
+                            event-management skills while contributing directly to the successful execution of college
+                            activities.</p>
+                        </div>
+                        <div class="org-info-card"><span class="org-info-accent"></span>
+                          <p class="org-info-kicker">A Message to New Students</p>
+                          <h3>Your next chapter starts here</h3>
+                          <p>If you enjoy working as a team and making things happen behind the scenes, this committee
+                            gives you a chance to contribute to the smooth execution of campus activities while learning
+                            practical coordination and management.</p>
+                        </div>
+                        <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                          <p class="org-info-kicker">More to Explore</p>
+                          <h3>What else we want you to know</h3>
+                          <p>Detailed activity and achievement information for this committee has not been provided in
+                            the submitted form. Additional information can be added when officially shared.</p>
+                        </div>
+                        <% } else if (campusKey==="kalangantheartclub" ) { %>
+                          <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                            <p class="org-info-kicker">About</p>
+                            <h3>Who we are</h3>
+                            <p>Kalangan provides students with a creative space to explore and showcase artistic skills
+                              through sketching, painting, design, decoration, digital creativity, and visual
+                              storytelling. The club turns ideas into engaging visual experiences across campus.</p>
+                          </div>
+                          <div class="org-info-card"><span class="org-info-accent"></span>
+                            <p class="org-info-kicker">History &amp; Journey</p>
+                            <h3>Our journey</h3>
+                            <p>Established in 2014, Kalangan – The Art Club serves as a creative platform for artistic
+                              talent, innovation, and self-expression across the campus. The club continues to encourage
+                              students to explore both traditional and contemporary forms of art.</p>
+                          </div>
+                          <div class="org-info-card"><span class="org-info-accent"></span>
+                            <p class="org-info-kicker">Activities, Events &amp; Achievements</p>
+                            <h3>What we do</h3>
+                            <p>Kalangan conceptualises and handcrafts thematic décor, backdrops, and props for Zenith,
+                              including special themes such as Bollywood and Traditional Days. The club also works on
+                              creative campus displays and skill-building activities that give students hands-on
+                              artistic experience.</p>
+                          </div>
+                          <div class="org-info-card"><span class="org-info-accent"></span>
+                            <p class="org-info-kicker">Why Join?</p>
+                            <h3>Why students should join</h3>
+                            <p>Students can explore their creativity, improve artistic and design skills, work on real
+                              campus projects, and learn through collaboration. The club is ideal for students
+                              interested in art, sketching, painting, design, decoration, or visual creativity.</p>
+                          </div>
+                          <div class="org-info-card"><span class="org-info-accent"></span>
+                            <p class="org-info-kicker">A Message to New Students</p>
+                            <h3>Your next chapter starts here</h3>
+                            <p>Unleash your creativity with Kalangan! Whether you already love art or simply want to
+                              discover your creative side, this is a place to experiment, learn, create, and see your
+                              ideas become part of the campus experience.</p>
+                          </div>
+                          <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                            <p class="org-info-kicker">More to Explore</p>
+                            <h3>What else we want you to know</h3>
+                            <p>Kalangan also focuses on beginner-friendly student mentorship, helping new members learn
+                              traditional techniques, digital design, and practical creative skills while working
+                              alongside experienced members.</p>
+                          </div>
+                          <% } else if (campusKey==="ncc" ) { %>
+                            <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                              <p class="org-info-kicker">About</p>
+                              <h3>Who we are</h3>
+                              <p>NCC complements engineering education with military-oriented training, character
+                                development, discipline, leadership, and social responsibility. It provides students
+                                with an environment where they can challenge themselves, develop confidence, and learn
+                                the value of teamwork and service.</p>
+                            </div>
+                            <div class="org-info-card"><span class="org-info-accent"></span>
+                              <p class="org-info-kicker">History &amp; Journey</p>
+                              <h3>Our journey</h3>
+                              <p>The National Cadet Corps (NCC) Cell at GCOEA has a strong tradition of developing
+                                discipline, patriotism, leadership, teamwork, and social responsibility among students.
+                                Its activities combine structured training with opportunities for service, personal
+                                growth, and national awareness.</p>
+                            </div>
+                            <div class="org-info-card"><span class="org-info-accent"></span>
+                              <p class="org-info-kicker">Activities, Events &amp; Achievements</p>
+                              <h3>What we do</h3>
+                              <p>NCC activities include debate, lecturette, cleanliness drives, SSB-oriented sessions,
+                                drill and parade training, social service, group discussions, camps, environmental
+                                initiatives, and national celebrations. These activities help cadets build confidence,
+                                discipline, awareness, and leadership.</p>
+                            </div>
+                            <div class="org-info-card"><span class="org-info-accent"></span>
+                              <p class="org-info-kicker">Why Join?</p>
+                              <h3>Why students should join</h3>
+                              <p>Students can develop discipline, leadership, teamwork, confidence, physical and mental
+                                resilience, and a strong sense of responsibility toward the nation. NCC also provides
+                                exposure through training, camps, social-service initiatives, and a wide range of
+                                structured activities.</p>
+                            </div>
+                            <div class="org-info-card"><span class="org-info-accent"></span>
+                              <p class="org-info-kicker">A Message to New Students</p>
+                              <h3>Your next chapter starts here</h3>
+                              <p>Be a part of NCC GCOEA and experience a journey of discipline, adventure, leadership,
+                                teamwork, and patriotism. From parade drills and training camps to social-service
+                                activities and competitions, NCC gives you opportunities to step outside your comfort
+                                zone and discover your potential.</p>
+                            </div>
+                            <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                              <p class="org-info-kicker">More to Explore</p>
+                              <h3>What else we want you to know</h3>
+                              <p>NCC is more than a student organisation—it is a platform for building character,
+                                leadership, discipline, and a spirit of service to the nation. Its vision is to build a
+                                strong cadet community that leads by example and lives by the motto “Unity and
+                                Discipline.”</p>
+                            </div>
+                            <% } else if (campusKey==="swaralaymusicclub" ) { %>
+                              <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                                <p class="org-info-kicker">About</p>
+                                <h3>Who we are</h3>
+                                <p>Swaralay is the official Music Club of GCOEA, welcoming singers, instrumentalists,
+                                  composers, and music enthusiasts. It promotes Indian and Western music, original
+                                  compositions, collaboration, workshops, practice sessions, jamming, and live
+                                  performances.</p>
+                              </div>
+                              <div class="org-info-card"><span class="org-info-accent"></span>
+                                <p class="org-info-kicker">History &amp; Journey</p>
+                                <h3>Our journey</h3>
+                                <p>Swaralay, the Music Club of GCOEA, was officially recognised in 2023 through the
+                                  dedicated efforts of seniors and club members. Since then, it has nurtured musical
+                                  talent, supported cultural activities, and created opportunities for students to
+                                  express themselves through music.</p>
+                              </div>
+                              <div class="org-info-card"><span class="org-info-accent"></span>
+                                <p class="org-info-kicker">Activities, Events &amp; Achievements</p>
+                                <h3>What we do</h3>
+                                <p>Swaralay participates in the Youth Festival across categories including Indian Group
+                                  Song, Western Group Song, Western Vocal Solo, Western Instrumental Solo, Classical
+                                  Instrumental Solo, Solo Light Vocal, Qawwali, and Folk Orchestra. The club has also
+                                  composed theme songs for Zenith and Prajwalan, supported entertainment programmes,
+                                  conducted karaoke sessions, organised orchestra practices, and initiated weekly
+                                  jamming and karaoke sessions with the Alumni Association. In Youth Festival 2025,
+                                  Vividha Vaidya won 1st Prize in Solo Western Vocal, the Western Group Song won 2nd
+                                  Prize, and Gauri Laddha received a Colour Coat.</p>
+                              </div>
+                              <div class="org-info-card"><span class="org-info-accent"></span>
+                                <p class="org-info-kicker">Why Join?</p>
+                                <h3>Why students should join</h3>
+                                <p>Swaralay gives students a platform to discover their musical potential, gain stage
+                                  experience, collaborate with fellow musicians, and explore Indian classical, Western,
+                                  folk, and fusion music. Members can also develop creativity, confidence, teamwork,
+                                  event-management skills, and experience in original compositions.</p>
+                              </div>
+                              <div class="org-info-card"><span class="org-info-accent"></span>
+                                <p class="org-info-kicker">A Message to New Students</p>
+                                <h3>Your next chapter starts here</h3>
+                                <p>Welcome to Swaralay—where passion meets rhythm! 🎶 Whether you sing, play an
+                                  instrument, compose music, or simply love music, this is your space to explore,
+                                  express, and grow. You do not need to be a professional; passion and a willingness to
+                                  learn are enough. Find your rhythm and help GCOEA echo with music!</p>
+                              </div>
+                              <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                                <p class="org-info-kicker">More to Explore</p>
+                                <h3>What else we want you to know</h3>
+                                <p>Swaralay is working to expand its musical presence through new collaborations and
+                                  initiatives, including a planned Sufi Evening Jam, workshops with experts in flute,
+                                  vocals, and sound engineering, a college band, and larger student–alumni jamming
+                                  projects.</p>
+                              </div>
+                              <% } else if (campusKey==="mudliyartrophy" ) { %>
+                                <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                                  <p class="org-info-kicker">About</p>
+                                  <h3>Who we are</h3>
+                                  <p>The Debate and Personality Development Cell, under the Gymkhana Council of GCOEA,
+                                    aims to nurture confident communicators, critical thinkers, and expressive
+                                    individuals. Through the Mudliyar Trophy and related activities, students are
+                                    encouraged to think independently, communicate clearly, engage in meaningful
+                                    discussions, and develop broader perspectives.</p>
+                                </div>
+                                <div class="org-info-card"><span class="org-info-accent"></span>
+                                  <p class="org-info-kicker">History &amp; Journey</p>
+                                  <h3>Our journey</h3>
+                                  <p>The Mudliyar Trophy is one of GCOEA&#x27;s long-standing traditions, promoting
+                                    oratory, communication, confidence, and personality development. Named after Sir
+                                    Arcot Ramasamy Mudaliar, the competition has provided students with a platform to
+                                    express ideas and develop their abilities. Its legacy has expanded to include
+                                    debates, extempore, poetry, Spell Bee, and creative competitions.</p>
+                                </div>
+                                <div class="org-info-card"><span class="org-info-accent"></span>
+                                  <p class="org-info-kicker">Activities, Events &amp; Achievements</p>
+                                  <h3>What we do</h3>
+                                  <p>The Mudliyar Trophy offers debate, extempore speaking, Spell Bee, poetry, meme
+                                    creation, questionnaire rounds, and other intellectual, literary, and creative
+                                    competitions. A major milestone was the 58th edition in 2022–23, followed by the
+                                    2024–25 edition held from 13–19 December 2024.</p>
+                                </div>
+                                <div class="org-info-card"><span class="org-info-accent"></span>
+                                  <p class="org-info-kicker">Why Join?</p>
+                                  <h3>Why students should join</h3>
+                                  <p>Students can build confidence, communication skills, critical thinking, leadership,
+                                    teamwork, creativity, and networking skills. Whether you are already a confident
+                                    speaker or someone who hesitates to speak, the Cell provides opportunities to
+                                    practise, participate, and grow.</p>
+                                </div>
+                                <div class="org-info-card"><span class="org-info-accent"></span>
+                                  <p class="org-info-kicker">A Message to New Students</p>
+                                  <h3>Your next chapter starts here</h3>
+                                  <p>Have something to say but hesitate to speak? Have an opinion, a story, or simply a
+                                    desire to become more confident? The Debate and Personality Development Cell
+                                    welcomes you. You do not need to be an excellent speaker to begin—curiosity,
+                                    willingness to learn, and the courage to take the first step are enough.</p>
+                                </div>
+                                <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                                  <p class="org-info-kicker">More to Explore</p>
+                                  <h3>What else we want you to know</h3>
+                                  <p>The Mudliyar Trophy represents more than a competition; it represents a tradition
+                                    of expression, intellectual curiosity, and personal growth at GCOEA. The Cell aims
+                                    to expand participation through interactive speaking sessions, open-mic events,
+                                    discussion forums, communication workshops, and collaborative activities.</p>
+                                </div>
+                                <% } else if (campusKey==="abhimanchdramaclub" ) { %>
+                                  <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                                    <p class="org-info-kicker">About</p>
+                                    <h3>Who we are</h3>
+                                    <p>ABHIMANCH promotes theatre and performing arts through skits, street plays, mime,
+                                      mimicry, monologues, and one-act plays. It aims to nurture emerging artists, build
+                                      confidence and teamwork, and use theatre as a medium for storytelling and social
+                                      awareness.</p>
+                                  </div>
+                                  <div class="org-info-card"><span class="org-info-accent"></span>
+                                    <p class="org-info-kicker">History &amp; Journey</p>
+                                    <h3>Our journey</h3>
+                                    <p>The Drama Club of GCOEA has built a strong theatrical journey through
+                                      productions, cultural festivals, and competitions. Its work includes Loktantra at
+                                      Zenith 2024, Geetant – the Drama of GCOEA 2024, Dimak, departmental drama
+                                      activities, and participation in Youth Festival and Purushottam Karandak. The club
+                                      continued this journey in 2025 with Prerna – the Drama of GCOEA 2025 and other
+                                      performances.</p>
+                                  </div>
+                                  <div class="org-info-card"><span class="org-info-accent"></span>
+                                    <p class="org-info-kicker">Activities, Events &amp; Achievements</p>
+                                    <h3>What we do</h3>
+                                    <p>The club conducts departmental drama, monologues, skits, street plays, mimicry,
+                                      and the annual drama of GCOEA during Zenith. It participates in Purushottam
+                                      Karandak, Shubharambh Karandak, Youth Festival, Sakal YIN, and intercollegiate
+                                      events. Notable achievements include 1st Prize in Skit, 2nd Prize in One-Act Play,
+                                      and 3rd Prize in Mimicry at the 2025 Youth Festival, along with 2nd Runner-Up in
+                                      Mime at the 2024 Youth Festival. It has also received recognition at Shubharambh
+                                      Karandak and Purushottam Karandak.</p>
+                                  </div>
+                                  <div class="org-info-card"><span class="org-info-accent"></span>
+                                    <p class="org-info-kicker">Why Join?</p>
+                                    <h3>Why students should join</h3>
+                                    <p>Students can explore acting and theatre while developing dialogue delivery, stage
+                                      presence, communication, teamwork, leadership, creative thinking, scriptwriting,
+                                      direction, and backstage-management skills. No matter whether you are an
+                                      experienced performer or a beginner, there is room to learn and grow.</p>
+                                  </div>
+                                  <div class="org-info-card"><span class="org-info-accent"></span>
+                                    <p class="org-info-kicker">A Message to New Students</p>
+                                    <h3>Your next chapter starts here</h3>
+                                    <p>Ever wanted to step onto a stage, bring a character to life, make people laugh,
+                                      or tell a story that leaves an impact? ABHIMANCH welcomes you to theatre. From
+                                      acting and mimicry to scriptwriting, direction, and backstage work, there is a
+                                      place for every creative mind. No prior experience is required—just passion,
+                                      curiosity, and the willingness to learn.</p>
+                                  </div>
+                                  <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                                    <p class="org-info-kicker">More to Explore</p>
+                                    <h3>What else we want you to know</h3>
+                                    <p>ABHIMANCH is also planning “Engineers Got Latent,” a talent showcase featuring
+                                      mimicry, singing, acting, comedy, and other unique performances, along with
+                                      creative activities such as meme-making. The club values a family-like culture
+                                      where seniors and juniors work together, support one another, and enjoy the
+                                      learning process.</p>
+                                  </div>
+                                  <% } else if (campusKey==="gnatrajdanceclub" ) { %>
+                                    <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                                      <p class="org-info-kicker">About</p>
+                                      <h3>Who we are</h3>
+                                      <p>G-Natraj brings together passionate dancers to showcase talent, improve skills,
+                                        and represent GCOEA at events and competitions. Its aim is to make college
+                                        events more energetic, engage audiences, and grow stronger as a team every year.
+                                      </p>
+                                    </div>
+                                    <div class="org-info-card"><span class="org-info-accent"></span>
+                                      <p class="org-info-kicker">History &amp; Journey</p>
+                                      <h3>Our journey</h3>
+                                      <p>G-Natraj has been the official dance club of GCOEA since 2023. Since its
+                                        establishment, the club has grown through college events, cultural festivals,
+                                        and intercollegiate competitions, continuously improving its performances
+                                        through dedication, teamwork, and a shared passion for dance.</p>
+                                    </div>
+                                    <div class="org-info-card"><span class="org-info-accent"></span>
+                                      <p class="org-info-kicker">Activities, Events &amp; Achievements</p>
+                                      <h3>What we do</h3>
+                                      <p>G-Natraj introduces freshers to the club during Student Induction, performs
+                                        during Ganesh Aagman, represents GCOEA at the University Youth Festival, creates
+                                        dance content for social media, participates in intercollegiate competitions,
+                                        organises flash mobs, supports departmental dances, and delivers high-energy
+                                        performances at Zenith. Members have received Colour Coats at the University
+                                        Youth Festival and won prizes at intercollegiate competitions.</p>
+                                    </div>
+                                    <div class="org-info-card"><span class="org-info-accent"></span>
+                                      <p class="org-info-kicker">Why Join?</p>
+                                      <h3>Why students should join</h3>
+                                      <p>Joining G-Natraj gives students opportunities to explore dance, improve skills,
+                                        build confidence, and perform on different platforms. Members develop teamwork,
+                                        coordination, and stage presence while making memories with like-minded people.
+                                      </p>
+                                    </div>
+                                    <div class="org-info-card"><span class="org-info-accent"></span>
+                                      <p class="org-info-kicker">A Message to New Students</p>
+                                      <h3>Your next chapter starts here</h3>
+                                      <p>Love to dance, edit videos, or create designs? G-Natraj welcomes you! Whether
+                                        you are a dancer, editor, designer, or simply eager to explore something new,
+                                        there is a place for you. Showcase your talent, learn new skills, make memories,
+                                        and help make every stage unforgettable.</p>
+                                    </div>
+                                    <div class="org-info-card org-info-card-wide"><span class="org-info-accent"></span>
+                                      <p class="org-info-kicker">More to Explore</p>
+                                      <h3>What else we want you to know</h3>
+                                      <p>G-Natraj aims to reach bigger platforms, create more opportunities for dancers,
+                                        raise performance standards, and strengthen its social-media presence through
+                                        engaging content. The club aspires to represent GCOEA on larger stages and keep
+                                        raising the bar.</p>
+                                    </div>
+                                    <% } %>
+                                      <% if
+                                        (!['gymkhana','theasgzenith','nss','avishkartrophy','receptionandprizedistribution','hobbycenter','newslettercommittee','groundpreparationmaintenance','kalangantheartclub','ncc','swaralaymusicclub','mudliyartrophy','abhimanchdramaclub','gnatrajdanceclub'].includes(campusKey))
+                                        { %>
+                                        <div class="org-info-card org-info-card-wide"><span
+                                            class="org-info-accent"></span>
+                                          <p class="org-info-kicker">Information</p>
+                                          <h3>More information coming soon</h3>
+                                          <p>Official information for this organisation will be added when it is
+                                            provided by the respective club or committee.</p>
+                                        </div>
+                                        <% } %>
+          </div>
+        </section>
+
+        <% if (!['gymkhana','theasgzenith'].includes(campusKey)) { %>
+        <section class="organisation-panel organisation-bearers-panel">
+          <div class="organisation-panel-heading">
+            <span class="organisation-panel-icon"><i data-i="users"></i></span>
+            <div>
+              <p>OFFICIAL LEADERSHIP</p>
+              <h2>Secretary & Joint Secretaries</h2>
+            </div>
+          </div>
+          <% if (campusKey==="nss" ) { %>
+            <div class="bearer-stage">
+              <div class="bearer-secretary-wrap">
+                <span class="bearer-section-label">SECRETARY</span>
+                <article class="bearer-card bearer-card-secretary">
+                  <div class="bearer-photo-wrap">
+                    <img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792698990/nss.jpg"
+                      alt="Ashwajit Sanjay Dahiwade" loading="lazy">
+                    <div class="bearer-photo-shade"></div>
+                    <div class="bearer-hover-info"><span>SECRETARY</span>
+                      <h3>Ashwajit Sanjay Dahiwade</h3>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="bearer-connector"><span></span><i></i><span></span></div>
+              <div class="bearer-joints-wrap">
+                <span class="bearer-section-label">JOINT SECRETARIES</span>
+                <div class="bearer-joints-grid">
+                  <article class="bearer-card bearer-card-joint">
+                    <div class="bearer-photo-wrap">
+                      <img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699538/20251216_114507_-_Ashwajit_Dahiwade.jpg"
+                        alt="Shravani Ashokrao Patil" loading="lazy">
+                      <div class="bearer-photo-shade"></div>
+                      <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                        <h3>Shravani Ashokrao Patil</h3>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="bearer-card bearer-card-joint">
+                    <div class="bearer-photo-wrap">
+                      <img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1793473881/mayuresh.jpg"
+                        alt="Mayuresh Sharad Wankhede" loading="lazy">
+                      <div class="bearer-photo-shade"></div>
+                      <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                        <h3>Mayuresh Sharad Wankhede</h3>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+            <% } else if (campusKey==="avishkartrophy" ) { %>
+              <div class="bearer-stage">
+                <div class="bearer-secretary-wrap">
+                  <span class="bearer-section-label">SECRETARY</span>
+                  <article class="bearer-card bearer-card-secretary">
+                    <div class="bearer-photo-wrap">
+                      <img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792698989/avishkar.jpg"
+                        alt="Rohansinh Subhassinh Chouhan" loading="lazy">
+                      <div class="bearer-photo-shade"></div>
+                      <div class="bearer-hover-info"><span>SECRETARY</span>
+                        <h3>Rohansinh Subhassinh Chouhan</h3>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+                <div class="bearer-connector"><span></span><i></i><span></span></div>
+                <div class="bearer-joints-wrap">
+                  <span class="bearer-section-label">JOINT SECRETARIES</span>
+                  <div class="bearer-joints-grid one">
+                    <article class="bearer-card bearer-card-joint">
+                      <div class="bearer-photo-wrap">
+                        <img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699527/IMG-20261019-WA0003_-_Vaishnavi_Kapse.jpg"
+                          alt="Shivam Ganesh Shirbhate" loading="lazy">
+                        <div class="bearer-photo-shade"></div>
+                        <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                          <h3>Shivam Ganesh Shirbhate</h3>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+              <% } else if (campusKey==="receptionandprizedistribution" ) { %>
+                <div class="bearer-stage">
+                  <div class="bearer-secretary-wrap">
+                    <span class="bearer-section-label">SECRETARY</span>
+                    <article class="bearer-card bearer-card-secretary">
+                      <div class="bearer-photo-wrap">
+                        <img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792698990/reception.jpg"
+                          alt="Sanmit Prakash Goindani" loading="lazy">
+                        <div class="bearer-photo-shade"></div>
+                        <div class="bearer-hover-info"><span>SECRETARY</span>
+                          <h3>Sanmit Prakash Goindani</h3>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                  <div class="bearer-connector"><span></span><i></i><span></span></div>
+                  <div class="bearer-joints-wrap">
+                    <span class="bearer-section-label">JOINT SECRETARIES</span>
+                    <div class="bearer-joints-grid">
+                      <article class="bearer-card bearer-card-joint">
+                        <div class="bearer-photo-wrap">
+                          <img
+                            src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699531/75a09547-91d1-4d60-9f58-3499cd5759dc_-_Sanmit_Goindani.jpg"
+                            alt="Atharva S. Patil" loading="lazy">
+                          <div class="bearer-photo-shade"></div>
+                          <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                            <h3>Atharva S. Patil</h3>
+                          </div>
+                        </div>
+                      </article>
+                      <article class="bearer-card bearer-card-joint">
+                        <div class="bearer-photo-wrap">
+                          <img
+                            src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699652/11d6af5d-706e-4fc4-969c-220f1b127f77_-_Sanmit_Goindani.jpg"
+                            alt="Mohit S. Kukade" loading="lazy">
+                          <div class="bearer-photo-shade"></div>
+                          <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                            <h3>Mohit S. Kukade</h3>
+                          </div>
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+                </div>
+                <% } else if (campusKey==="hobbycenter" ) { %>
+                  <div class="bearer-stage">
+                    <div class="bearer-secretary-wrap">
+                      <span class="bearer-section-label">SECRETARY</span>
+                      <article class="bearer-card bearer-card-secretary">
+                        <div class="bearer-photo-wrap">
+                          <img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792698993/hobby_center_sec.png"
+                            alt="Suvidha Shantaram Rathod" loading="lazy">
+                          <div class="bearer-photo-shade"></div>
+                          <div class="bearer-hover-info"><span>SECRETARY</span>
+                            <h3>Suvidha Shantaram Rathod</h3>
+                          </div>
+                        </div>
+                      </article>
+                    </div>
+                    <div class="bearer-connector"><span></span><i></i><span></span></div>
+                    <div class="bearer-joints-wrap">
+                      <span class="bearer-section-label">JOINT SECRETARIES</span>
+                      <div class="bearer-joints-grid">
+                        <article class="bearer-card bearer-card-joint">
+                          <div class="bearer-photo-wrap">
+                            <img
+                              src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699533/Anushka_photo_-_Suvidha_Rathod_page-0001.jpg"
+                              alt="Anushka Kanteshwar Pawar" loading="lazy">
+                            <div class="bearer-photo-shade"></div>
+                            <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                              <h3>Anushka Kanteshwar Pawar</h3>
+                            </div>
+                          </div>
+                        </article>
+                        <article class="bearer-card bearer-card-joint">
+                          <div class="bearer-photo-wrap">
+                            <img
+                              src="https://res.cloudinary.com/tftyt9d0/image/upload/v1796353999/hobby.jpg"
+                              alt="Parul Dinesh Narnaware" loading="lazy">
+                            <div class="bearer-photo-shade"></div>
+                            <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                              <h3>Parul Dinesh Narnaware</h3>
+                            </div>
+                          </div>
+                        </article>
+                      </div>
+                    </div>
+                  </div>
+                  <% } else if (campusKey==="newslettercommittee" ) { %>
+                    <div class="bearer-stage">
+                      <div class="bearer-secretary-wrap">
+                        <span class="bearer-section-label">SECRETARY</span>
+                        <article class="bearer-card bearer-card-secretary">
+                          <div class="bearer-photo-wrap">
+                            <img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792698988/newsletter.jpg"
+                              alt="Vaishnavi P. Kapse" loading="lazy">
+                            <div class="bearer-photo-shade"></div>
+                            <div class="bearer-hover-info"><span>SECRETARY</span>
+                              <h3>Vaishnavi P. Kapse</h3>
+                            </div>
+                          </div>
+                        </article>
+                      </div>
+                      <div class="bearer-connector"><span></span><i></i><span></span></div>
+                      <div class="bearer-joints-wrap">
+                        <span class="bearer-section-label">JOINT SECRETARIES</span>
+                        <div class="bearer-joints-grid">
+                          <article class="bearer-card bearer-card-joint">
+                            <div class="bearer-photo-wrap">
+                              <img
+                                src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699527/IMG-20261019-WA0003_-_Vaishnavi_Kapse.jpg"
+                                alt="Shivam G. Shirbhate" loading="lazy">
+                              <div class="bearer-photo-shade"></div>
+                              <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                                <h3>Shivam G. Shirbhate</h3>
+                              </div>
+                            </div>
+                          </article>
+                          <article class="bearer-card bearer-card-joint">
+                            <div class="bearer-photo-wrap">
+                              <img
+                                src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699649/IMG-20261022-WA0023_-_Siddhi_Bankar.jpg"
+                                alt="Vivek B. Meshram" loading="lazy">
+                              <div class="bearer-photo-shade"></div>
+                              <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                                <h3>Vivek B. Meshram</h3>
+                              </div>
+                            </div>
+                          </article>
+                        </div>
+                      </div>
+                    </div>
+                    <% } else if (campusKey==="groundpreparationmaintenance" ) { %>
+                      <div class="bearer-stage">
+                        <div class="bearer-secretary-wrap">
+                          <span class="bearer-section-label">SECRETARY</span>
+                          <article class="bearer-card bearer-card-secretary">
+                            <div class="bearer-photo-wrap">
+                              <img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792698991/ground_prep.jpg"
+                                alt="Tanish Rajendra Bhoyar" loading="lazy">
+                              <div class="bearer-photo-shade"></div>
+                              <div class="bearer-hover-info"><span>SECRETARY</span>
+                                <h3>Tanish Rajendra Bhoyar</h3>
+                              </div>
+                            </div>
+                          </article>
+                        </div>
+                        <div class="bearer-connector"><span></span><i></i><span></span></div>
+                        <div class="bearer-joints-wrap">
+                          <span class="bearer-section-label">JOINT SECRETARIES</span>
+                          <div class="bearer-joints-grid">
+                            <article class="bearer-card bearer-card-joint">
+                              <div class="bearer-photo-wrap">
+                                <img
+                                  src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699526/IMG-20261019-WA0001_-_Aditya_Shete.jpg"
+                                  alt="ATHARVA VINOD UGALE" loading="lazy">
+                                <div class="bearer-photo-shade"></div>
+                                <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                                  <h3>ATHARVA VINOD UGALE</h3>
+                                </div>
+                              </div>
+                            </article>
+                            <article class="bearer-card bearer-card-joint">
+                              <div class="bearer-photo-wrap">
+                                <img
+                                  src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699658/IMG-20261019-WA0003_-_Aditya_Shete.jpg"
+                                  alt="Aditya Prakash Shete" loading="lazy">
+                                <div class="bearer-photo-shade"></div>
+                                <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                                  <h3>Aditya Prakash Shete</h3>
+                                </div>
+                              </div>
+                            </article>
+                          </div>
+                        </div>
+                      </div>
+                      <% } else if (campusKey==="kalangantheartclub" ) { %>
+                        <div class="bearer-stage">
+                          <div class="bearer-secretary-wrap">
+                            <span class="bearer-section-label">SECRETARY</span>
+                            <article class="bearer-card bearer-card-secretary">
+                              <div class="bearer-photo-wrap">
+                                <img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792698990/art.jpg"
+                                  alt="Kiran Anil Patil" loading="lazy">
+                                <div class="bearer-photo-shade"></div>
+                                <div class="bearer-hover-info"><span>SECRETARY</span>
+                                  <h3>Kiran Anil Patil</h3>
+                                </div>
+                              </div>
+                            </article>
+                          </div>
+                          <div class="bearer-connector"><span></span><i></i><span></span></div>
+                          <div class="bearer-joints-wrap">
+                            <span class="bearer-section-label">JOINT SECRETARIES</span>
+                            <div class="bearer-joints-grid">
+                              <article class="bearer-card bearer-card-joint">
+                                <div class="bearer-photo-wrap">
+                                  <img
+                                    src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699533/ayush_photo_-_Ayush_Navghare.jpg"
+                                    alt="Ayush Mahendra Navghare" loading="lazy">
+                                  <div class="bearer-photo-shade"></div>
+                                  <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                                    <h3>Ayush Mahendra Navghare</h3>
+                                  </div>
+                                </div>
+                              </article>
+                              <article class="bearer-card bearer-card-joint">
+                                <div class="bearer-photo-wrap">
+                                  <img
+                                    src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699650/samidha_photo_-_Ayush_Navghare.jpg"
+                                    alt="Samidha Nishikant Moharil" loading="lazy">
+                                  <div class="bearer-photo-shade"></div>
+                                  <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                                    <h3>Samidha Nishikant Moharil</h3>
+                                  </div>
+                                </div>
+                              </article>
+                            </div>
+                          </div>
+                        </div>
+                        <% } else if (campusKey==="ncc" ) { %>
+                          <div class="bearer-stage">
+                            <div class="bearer-secretary-wrap">
+                              <span class="bearer-section-label">SECRETARY</span>
+                              <article class="bearer-card bearer-card-secretary">
+                                <div class="bearer-photo-wrap">
+                                  <img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792698988/ncc.jpg"
+                                    alt="Vinay Kumar Sharma" loading="lazy">
+                                  <div class="bearer-photo-shade"></div>
+                                  <div class="bearer-hover-info"><span>SECRETARY</span>
+                                    <h3>Vinay Kumar Sharma</h3>
+                                  </div>
+                                </div>
+                              </article>
+                            </div>
+                            <div class="bearer-connector"><span></span><i></i><span></span></div>
+                            <div class="bearer-joints-wrap">
+                              <span class="bearer-section-label">JOINT SECRETARIES</span>
+                              <div class="bearer-joints-grid three">
+                                <article class="bearer-card bearer-card-joint">
+                                  <div class="bearer-photo-wrap">
+                                    <img
+                                      src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699527/IMG-20261018-WA0019_-_Raavi_Khakse.jpg"
+                                      alt="Akshaya Umrikar" loading="lazy">
+                                    <div class="bearer-photo-shade"></div>
+                                    <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                                      <h3>Akshaya Umrikar</h3>
+                                    </div>
+                                  </div>
+                                </article>
+                                <article class="bearer-card bearer-card-joint">
+                                  <div class="bearer-photo-wrap">
+                                    <img
+                                      src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699654/IMG-20251221-WA0005_-_Raavi_Khakse.jpg"
+                                      alt="Raavi Sandip Khakse" loading="lazy">
+                                    <div class="bearer-photo-shade"></div>
+                                    <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                                      <h3>Raavi Sandip Khakse</h3>
+                                    </div>
+                                  </div>
+                                </article>
+                                <article class="bearer-card bearer-card-joint">
+                                  <div class="bearer-photo-wrap">
+                                    <img
+                                      src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699783/IMG-20261018-WA0021_-_Raavi_Khakse.jpg"
+                                      alt="Abhishek Mante" loading="lazy">
+                                    <div class="bearer-photo-shade"></div>
+                                    <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                                      <h3>Abhishek Mante</h3>
+                                    </div>
+                                  </div>
+                                </article>
+                              </div>
+                            </div>
+                          </div>
+                          <% } else if (campusKey==="swaralaymusicclub" ) { %>
+                            <div class="bearer-stage">
+                              <div class="bearer-secretary-wrap">
+                                <span class="bearer-section-label">SECRETARY</span>
+                                <article class="bearer-card bearer-card-secretary">
+                                  <div class="bearer-photo-wrap">
+                                    <img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792698990/music.jpg"
+                                      alt="Prajwal Niraj Bherde" loading="lazy">
+                                    <div class="bearer-photo-shade"></div>
+                                    <div class="bearer-hover-info"><span>SECRETARY</span>
+                                      <h3>Prajwal Niraj Bherde</h3>
+                                    </div>
+                                  </div>
+                                </article>
+                              </div>
+                              <div class="bearer-connector"><span></span><i></i><span></span></div>
+                              <div class="bearer-joints-wrap">
+                                <span class="bearer-section-label">JOINT SECRETARIES</span>
+                                <div class="bearer-joints-grid">
+                                  <article class="bearer-card bearer-card-joint">
+                                    <div class="bearer-photo-wrap">
+                                      <img
+                                        src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699534/fd0866ff-adfe-4182-9ca1-c6ccdc410acf_-_prajwal.jpg"
+                                        alt="Sanket Satish Dhumale" loading="lazy">
+                                      <div class="bearer-photo-shade"></div>
+                                      <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                                        <h3>Sanket Satish Dhumale</h3>
+                                      </div>
+                                    </div>
+                                  </article>
+                                  <article class="bearer-card bearer-card-joint">
+                                    <div class="bearer-photo-wrap">
+                                      <img
+                                        src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699653/a1b563b3-58d2-43da-99b9-404c07e7596d_-_prajwal.jpg"
+                                        alt="Yash Sanjay Mahalle" loading="lazy">
+                                      <div class="bearer-photo-shade"></div>
+                                      <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                                        <h3>Yash Sanjay Mahalle</h3>
+                                      </div>
+                                    </div>
+                                  </article>
+                                </div>
+                              </div>
+                            </div>
+                            <% } else if (campusKey==="mudliyartrophy" ) { %>
+                              <div class="bearer-stage">
+                                <div class="bearer-secretary-wrap">
+                                  <span class="bearer-section-label">SECRETARY</span>
+                                  <article class="bearer-card bearer-card-secretary">
+                                    <div class="bearer-photo-wrap">
+                                      <img
+                                        src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792698992/mudliya.jpg"
+                                        alt="Prathmesh Gugale" loading="lazy">
+                                      <div class="bearer-photo-shade"></div>
+                                      <div class="bearer-hover-info"><span>SECRETARY</span>
+                                        <h3>Prathmesh Gugale</h3>
+                                      </div>
+                                    </div>
+                                  </article>
+                                </div>
+                                <div class="bearer-connector"><span></span><i></i><span></span></div>
+                                <div class="bearer-joints-wrap">
+                                  <span class="bearer-section-label">JOINT SECRETARIES</span>
+                                  <div class="bearer-joints-grid three">
+                                    <article class="bearer-card bearer-card-joint">
+                                      <div class="bearer-photo-wrap">
+                                        <img
+                                          src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699529/IMG-20261020-WA0005_-_Prathmesh_Gugale.jpg"
+                                          alt="Bhavesh Nileshrao Kale" loading="lazy">
+                                        <div class="bearer-photo-shade"></div>
+                                        <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                                          <h3>Bhavesh Nileshrao Kale</h3>
+                                        </div>
+                                      </div>
+                                    </article>
+                                    <article class="bearer-card bearer-card-joint">
+                                      <div class="bearer-photo-wrap">
+                                        <img
+                                          src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699647/IMG-20261020-WA0000_-_Prathmesh_Gugale.jpg"
+                                          alt="Kashika Gadge" loading="lazy">
+                                        <div class="bearer-photo-shade"></div>
+                                        <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                                          <h3>Kashika Gadge</h3>
+                                        </div>
+                                      </div>
+                                    </article>
+                                    <article class="bearer-card bearer-card-joint">
+                                      <div class="bearer-photo-wrap">
+                                        <img
+                                          src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699782/IMG_20261020_125021_-_Prathmesh_Gugale.jpg"
+                                          alt="Chinmay Wankhade" loading="lazy">
+                                        <div class="bearer-photo-shade"></div>
+                                        <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                                          <h3>Chinmay Wankhade</h3>
+                                        </div>
+                                      </div>
+                                    </article>
+                                  </div>
+                                </div>
+                              </div>
+                              <% } else if (campusKey==="abhimanchdramaclub" ) { %>
+                                <div class="bearer-stage">
+                                  <div class="bearer-secretary-wrap">
+                                    <span class="bearer-section-label">SECRETARY</span>
+                                    <article class="bearer-card bearer-card-secretary">
+                                      <div class="bearer-photo-wrap">
+                                        <img
+                                          src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792698995/drama.jpg"
+                                          alt="Om Pradeep Purohit" loading="lazy">
+                                        <div class="bearer-photo-shade"></div>
+                                        <div class="bearer-hover-info"><span>SECRETARY</span>
+                                          <h3>Om Pradeep Purohit</h3>
+                                        </div>
+                                      </div>
+                                    </article>
+                                  </div>
+                                  <div class="bearer-connector"><span></span><i></i><span></span></div>
+                                  <div class="bearer-joints-wrap">
+                                    <span class="bearer-section-label">JOINT SECRETARIES</span>
+                                    <div class="bearer-joints-grid">
+                                      <article class="bearer-card bearer-card-joint">
+                                        <div class="bearer-photo-wrap">
+                                          <img
+                                            src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699539/IMG_4797.JPG_-_Adwait_Pimpalgaonkar.jpg"
+                                            alt="Shruti Sanjayrao Deshmukh" loading="lazy">
+                                          <div class="bearer-photo-shade"></div>
+                                          <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                                            <h3>Shruti Sanjayrao Deshmukh</h3>
+                                          </div>
+                                        </div>
+                                      </article>
+                                      <article class="bearer-card bearer-card-joint">
+                                        <div class="bearer-photo-wrap">
+                                          <img
+                                            src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699651/WhatsApp_Image_2026-09-09_at_9.22.37_PM_copy_-_Adwait_Pimpalgaonkar.jpg"
+                                            alt="Adwait Manish Pimpalgaonkar" loading="lazy">
+                                          <div class="bearer-photo-shade"></div>
+                                          <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                                            <h3>Adwait Manish Pimpalgaonkar</h3>
+                                          </div>
+                                        </div>
+                                      </article>
+                                    </div>
+                                  </div>
+                                </div>
+                                <% } else if (campusKey==="gnatrajdanceclub" ) { %>
+                                  <div class="bearer-stage">
+                                    <div class="bearer-secretary-wrap">
+                                      <span class="bearer-section-label">SECRETARY</span>
+                                      <article class="bearer-card bearer-card-secretary">
+                                        <div class="bearer-photo-wrap">
+                                          <img
+                                            src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792698989/dance.png"
+                                            alt="Siddhi Prashant Bankar" loading="lazy">
+                                          <div class="bearer-photo-shade"></div>
+                                          <div class="bearer-hover-info"><span>SECRETARY</span>
+                                            <h3>Siddhi Prashant Bankar</h3>
+                                          </div>
+                                        </div>
+                                      </article>
+                                    </div>
+                                    <div class="bearer-connector"><span></span><i></i><span></span></div>
+                                    <div class="bearer-joints-wrap">
+                                      <span class="bearer-section-label">JOINT SECRETARIES</span>
+                                      <div class="bearer-joints-grid">
+                                        <article class="bearer-card bearer-card-joint">
+                                          <div class="bearer-photo-wrap">
+                                            <img
+                                              src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699530/IMG-20261022-WA0022_-_Siddhi_Bankar.jpg"
+                                              alt="Ankit Ravindra Gupta" loading="lazy">
+                                            <div class="bearer-photo-shade"></div>
+                                            <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                                              <h3>Ankit Ravindra Gupta</h3>
+                                            </div>
+                                          </div>
+                                        </article>
+                                        <article class="bearer-card bearer-card-joint">
+                                          <div class="bearer-photo-wrap">
+                                            <img
+                                              src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792699649/IMG-20261022-WA0023_-_Siddhi_Bankar.jpg"
+                                              alt="Vivek Bhavesh Meshram" loading="lazy">
+                                            <div class="bearer-photo-shade"></div>
+                                            <div class="bearer-hover-info"><span>JOINT SECRETARY</span>
+                                              <h3>Vivek Bhavesh Meshram</h3>
+                                            </div>
+                                          </div>
+                                        </article>
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <% } %>
+                                    <% if
+                                      (!['nss','avishkartrophy','receptionandprizedistribution','hobbycenter','newslettercommittee','groundpreparationmaintenance','kalangantheartclub','ncc','swaralaymusicclub','mudliyartrophy','abhimanchdramaclub','gnatrajdanceclub'].includes(campusKey))
+                                      { %>
+                                      <div class="bearer-empty">Office-bearer information is being updated.</div>
+                                      <% } %>
+        </section>
+        <% } %>
+      </div>
+
+      <section class="organisation-panel organisation-media-panel">
+        <div class="organisation-panel-heading"><span class="organisation-panel-icon"><i data-i="link"></i></span>
+          <div>
+            <p>CONNECT & EXPLORE</p>
+            <h2>Official links & media</h2>
+          </div>
+        </div>
+        <% if (campusKey==="nss" ) { %>
+          <div class="org-media-card"><span class="org-media-icon">↗</span>
+            <div><strong>Social Media</strong>
+              <div class="org-social-links">
+                <a class="org-social-link" href="https://www.linkedin.com/company/national-service-scheme-gcoea/" target="_blank" rel="noopener noreferrer"><span>01</span> LinkedIn</a>
+                <a class="org-social-link" href="https://www.instagram.com/nss_gcoea?rpxt=MWg4Z2Uxb2VpY2l1MQ==" target="_blank" rel="noopener noreferrer"><span>02</span> Instagram</a>
+              </div>
+            </div>
+          </div>
+          <% } else if (campusKey==="avishkartrophy" ) { %>
+            <div class="org-media-card"><span class="org-media-icon">i</span>
+              <div><strong>More links coming soon</strong>
+                <p>Official social and media links will be added when provided.</p>
+              </div>
+            </div>
+            <% } else if (campusKey==="receptionandprizedistribution" ) { %>
+              <div class="org-media-card"><span class="org-media-icon">i</span>
+                <div><strong>More links coming soon</strong>
+                  <p>Official social and media links will be added when provided.</p>
+                </div>
+              </div>
+              <% } else if (campusKey==="hobbycenter" ) { %>
+                <div class="org-media-card"><span class="org-media-icon">i</span>
+                  <div><strong>More links coming soon</strong>
+                    <p>Official social and media links will be added when provided.</p>
+                  </div>
+                </div>
+                <% } else if (campusKey==="newslettercommittee" ) { %>
+                  <div class="org-media-card"><span class="org-media-icon">i</span>
+                    <div><strong>More links coming soon</strong>
+                      <p>Official social and media links will be added when provided.</p>
+                    </div>
+                  </div>
+                  <% } else if (campusKey==="groundpreparationmaintenance" ) { %>
+                    <div class="org-media-card"><span class="org-media-icon">i</span>
+                      <div><strong>More links coming soon</strong>
+                        <p>Official social and media links will be added when provided.</p>
+                      </div>
+                    </div>
+                    <% } else if (campusKey==="kalangantheartclub" ) { %>
+                      <div class="org-media-card"><span class="org-media-icon">↗</span>
+                        <div><strong>Social Media</strong>
+                          <p>https://www.instagram.com/gcoea_artclub?exln=MWlsYjZhbjlld3pjMA==</p>
+                        </div>
+                      </div>
+                      <div class="org-media-card"><span class="org-media-icon">▣</span>
+                        <div><strong>Event Photos</strong>
+                          <p><a href="https://drive.google.com/drive/folders/1ybzYOivAg3KZEMQz31QzszUZ2K1EIkS7"
+                              target="_blank" rel="noopener">Open event photos</a></p>
+                        </div>
+                      </div>
+                      <% } else if (campusKey==="ncc" ) { %>
+                        <div class="org-media-card"><span class="org-media-icon">↗</span>
+                          <div><strong>Social Media</strong>
+                            <p>ncc_cell_gcoea</p>
+                          </div>
+                        </div>
+                        <div class="org-media-card"><span class="org-media-icon">@</span>
+                          <div><strong>Official Email</strong>
+                            <p><a href="mailto:www.gcoea.ac.in">www.gcoea.ac.in</a></p>
+                          </div>
+                        </div>
+                        <div class="org-media-card"><span class="org-media-icon">▣</span>
+                          <div><strong>Event Photos</strong>
+                            <p><a href="https://drive.google.com/drive/folders/1Xd6wgGu0j-jvGlj_XadWlzWPd9F3_ana"
+                                target="_blank" rel="noopener">Open event photos</a></p>
+                          </div>
+                        </div>
+                        <% } else if (campusKey==="swaralaymusicclub" ) { %>
+                          <div class="org-media-card"><span class="org-media-icon">↗</span>
+                            <div><strong>Social Media</strong>
+                              <p>
+                                https://www.instagram.com/swaralay_official_music_club?utm_source=ig_web_button_share_sheet&amp;psln=ZDNlZDc0MzIxNw==
+                              </p>
+                            </div>
+                          </div>
+                          <div class="org-media-card"><span class="org-media-icon">▣</span>
+                            <div><strong>Event Photos</strong>
+                              <p><a
+                                  href="https://drive.google.com/drive/folders/1rKpdPGYi7aYCSb3jE3ewEqpbUuLAMklt?usp=sharing"
+                                  target="_blank" rel="noopener">Open event photos</a></p>
+                            </div>
+                          </div>
+                          <% } else if (campusKey==="mudliyartrophy" ) { %>
+                            <div class="org-media-card"><span class="org-media-icon">i</span>
+                              <div><strong>More links coming soon</strong>
+                                <p>Official social and media links will be added when provided.</p>
+                              </div>
+                            </div>
+                            <% } else if (campusKey==="abhimanchdramaclub" ) { %>
+                              <div class="org-media-card"><span class="org-media-icon">↗</span>
+                                <div><strong>Social Media</strong>
+                                  <div class="org-social-links">
+                                    <a class="org-social-link" href="https://www.instagram.com/abhimanch_the_drama_club_/" target="_blank" rel="noopener noreferrer"><span>01</span> Instagram</a>
+                                    <a class="org-social-link" href="https://www.youtube.com/@ABHIMANCHTheDramaClubofGCOEA" target="_blank" rel="noopener noreferrer"><span>02</span> YouTube</a>
+                                  </div>
+                                </div>
+                              </div>
+                              <div class="org-media-card"><span class="org-media-icon">@</span>
+                                <div><strong>Official Email</strong>
+                                  <p><a
+                                      href="mailto:abhimanchthedramaclubofgcoea@gmail.com">abhimanchthedramaclubofgcoea@gmail.com</a>
+                                  </p>
+                                </div>
+                              </div>
+                              <div class="org-media-card"><span class="org-media-icon">▶</span>
+                                <div><strong>Promotional Video</strong>
+                                  <p><a href="https://youtu.be/8W-TPnz0Rzc?si=-WkhMKFqjAEj2oXr" target="_blank"
+                                      rel="noopener">Open promotional video</a></p>
+                                </div>
+                              </div>
+                              <% } else if (campusKey==="gnatrajdanceclub" ) { %>
+                                <div class="org-media-card"><span class="org-media-icon">↗</span>
+                                  <div><strong>Social Media</strong>
+                                    <div class="org-social-links">
+                                      <a class="org-social-link" href="https://www.instagram.com/gnatrajdanceclub?exln=MmZ4dDgyeGg2MHZn" target="_blank" rel="noopener noreferrer"><span>01</span> Instagram</a>
+                                      <a class="org-social-link" href="https://youtu.be/j1s4wUmkePc?si=4AyqL-IsofnXSkGJ" target="_blank" rel="noopener noreferrer"><span>02</span> YouTube</a>
+                                    </div>
+                                  </div>
+                                </div>
+                                <div class="org-media-card"><span class="org-media-icon">@</span>
+                                  <div><strong>Official Email</strong>
+                                    <p><a href="mailto:gnatrajdanceclub@gmail.com">gnatrajdanceclub@gmail.com</a></p>
+                                  </div>
+                                </div>
+                                <% } %>
+      </section>
+
+  </main>
+  <%- include("partials/site-footer") %>
+<script src="/js/particles.js"></script></body>
+
+</html>
+<style id="organisation-logo-and-mobile-layout-fix">
+.organisation-art-icon{width:154px!important;height:154px!important;border-radius:50%!important;background:rgba(255,255,255,.92)!important;border:1px solid rgba(255,56,92,.18)!important;box-shadow:0 14px 35px rgba(193,53,78,.13)!important;overflow:hidden!important;display:grid!important;place-items:center!important;padding:18px!important}
+.organisation-art-icon .organisation-hero-logo{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;border-radius:50%!important}
+@media(max-width:760px){
+ .organisation-page-main{width:100%!important;max-width:100%!important;min-width:0!important;padding:104px 14px 30px!important;margin:0 auto!important;box-sizing:border-box!important}
+ .organisation-breadcrumb{display:flex!important;flex-wrap:wrap!important;gap:6px!important;line-height:1.5!important;overflow-wrap:anywhere!important}
+ .organisation-hero-card,.organisation-content-grid,.organisation-panel{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+ .organisation-hero-card{grid-template-columns:minmax(0,1fr)!important}
+ .organisation-hero-copy{min-width:0!important;padding:24px 18px!important}
+ .organisation-hero-copy h1{font-size:clamp(30px,9vw,44px)!important;letter-spacing:-.04em!important;overflow-wrap:anywhere!important}
+ .organisation-hero-description,.org-info-card p,.org-media-card p{overflow-wrap:anywhere!important;word-break:normal!important}
+ .organisation-hero-actions{align-items:stretch!important;gap:10px!important}
+ .organisation-primary-action{justify-content:center!important;max-width:100%!important}
+ .organisation-hero-art{min-height:180px!important}
+ .organisation-art-icon{width:126px!important;height:126px!important;padding:14px!important}
+ .organisation-art-orbit{width:180px!important;height:180px!important}
+ .organisation-art-orbit.orbit-two{width:138px!important;height:138px!important}
+ .organisation-panel{padding:20px 14px!important;border-radius:20px!important}
+ .organisation-panel-heading{gap:10px!important;min-width:0!important}
+ .organisation-panel-heading h2{font-size:clamp(19px,5.5vw,25px)!important;overflow-wrap:anywhere!important}
+ .org-info-grid,.org-media-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ .org-info-card{min-width:0!important;padding:18px 15px!important}
+ .org-media-card{min-width:0!important;padding:15px!important;gap:10px!important}
+ .organisation-bearers-panel .bearer-stage{width:100%!important;max-width:100%!important;overflow:visible!important;box-sizing:border-box!important}
+ .organisation-bearers-panel .bearer-joints-grid,.organisation-bearers-panel .bearer-joints-grid.one,.organisation-bearers-panel .bearer-joints-grid.three{width:100%!important;max-width:100%!important;min-width:0!important}
+ .organisation-bearers-panel .bearer-card,.organisation-bearers-panel .bearer-card-secretary,.organisation-bearers-panel .bearer-card-joint{width:min(100%,310px)!important;min-width:0!important;max-width:310px!important}
+}
+@media(max-width:380px){.organisation-page-main{padding-left:10px!important;padding-right:10px!important}.organisation-hero-copy{padding:21px 14px!important}.organisation-primary-action{font-size:11px!important;padding:11px 12px!important}.organisation-panel{padding:17px 11px!important}}
+</style>
+
+<style id="sports-council-kct-incharges-only">
+.sports-council-kct-incharges .sports-council-kct-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  margin-top:18px;
+}
+.sports-council-kct-incharges .sports-council-kct-person{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:20px 14px;
+  border:1px solid rgba(198,157,75,.24);
+  border-radius:18px;
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(245,248,251,.96));
+  box-shadow:0 10px 24px rgba(20,32,52,.07);
+}
+.sports-council-kct-incharges .sports-council-kct-photo{
+  width:104px;height:104px;flex:0 0 104px;overflow:hidden;
+  border-radius:50%;border:3px solid #d6b45f;background:#f2f4f7;
+  display:grid;place-items:center;margin-bottom:12px;
+}
+.sports-council-kct-incharges .sports-council-kct-photo img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:50% 28%;
+}
+.sports-council-kct-incharges .sports-council-kct-placeholder{
+  color:#fff;font-size:38px;font-weight:800;
+  background:linear-gradient(145deg,#e3c36e,#a77d2e);
+}
+.sports-council-kct-incharges .sports-council-kct-person h4{
+  margin:0 0 8px;color:#17243a;font-size:16px;font-weight:800;
+}
+.sports-council-kct-incharges .sports-council-kct-person > span{
+  display:inline-flex;padding:6px 12px;border-radius:999px;
+  background:linear-gradient(110deg,#f4e6b7,#d8b65d);
+  color:#5d471b;font-size:9px;font-weight:900;letter-spacing:.1em;
+}
+@media(max-width:650px){
+  .sports-council-kct-incharges .sports-council-kct-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .sports-council-kct-incharges .sports-council-kct-person{width:100%;box-sizing:border-box}
+}
+</style>

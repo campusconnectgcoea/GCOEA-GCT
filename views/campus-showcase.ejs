@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><%= title %> | GCoEAGymkhana</title><link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/fx.css"><link rel="stylesheet" href="/css/homepage.css"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><script src="/js/icons.js" defer></script><script src="/js/fx.js" defer></script>
+<style>
+.achievements-showcase{max-width:1220px;margin:0 auto;padding:26px 0 90px;position:relative}.achievements-showcase:before{content:"";position:absolute;inset:0 -8vw auto;height:520px;background:radial-gradient(circle at 20% 15%,rgba(228,91,82,.10),transparent 30%),radial-gradient(circle at 82% 20%,rgba(24,101,111,.10),transparent 34%);pointer-events:none;z-index:-1}.achievements-intro{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:26px 4px 38px}.achievements-intro h2{margin:8px 0 10px;font-size:clamp(32px,4vw,54px);line-height:1.02;letter-spacing:-.055em;color:#163b5c;max-width:760px}.achievements-intro p{margin:0;max-width:650px;color:#64748b;line-height:1.75;font-size:15px}.achievement-orbit{width:110px;height:110px;flex:0 0 110px;border:1px solid rgba(228,91,82,.22);border-radius:50%;display:grid;place-items:center;position:relative;animation:achievementFloat 5s ease-in-out infinite}.achievement-orbit:before,.achievement-orbit:after{content:"";position:absolute;border-radius:50%;inset:11px;border:1px dashed rgba(24,101,111,.25);animation:achievementSpin 14s linear infinite}.achievement-orbit:after{inset:25px;border-style:solid;opacity:.45;animation-direction:reverse;animation-duration:9s}.achievement-orbit span{width:18px;height:18px;border-radius:50%;background:#e45b52;box-shadow:0 0 0 10px rgba(228,91,82,.10),0 0 35px rgba(228,91,82,.32);animation:achievementPulse 2.2s ease-in-out infinite}.achievement-orbit i{position:absolute;font-style:normal;color:#fff;font-size:11px;z-index:2}.achievement-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:260px;gap:20px;perspective:1200px}.achievement-photo-card{min-width:0;animation:achievementReveal .75s cubic-bezier(.2,.8,.2,1) both}.achievement-photo-card:nth-child(2){animation-delay:.08s}.achievement-photo-card:nth-child(3){animation-delay:.16s}.achievement-photo-card:nth-child(4){animation-delay:.24s}.achievement-photo-card:nth-child(5){animation-delay:.32s}.achievement-photo-card:nth-child(6){animation-delay:.40s}.achievement-photo-card-large{grid-row:span 2}.achievement-photo-card-wide{grid-column:span 2}.achievement-photo-frame{height:100%;position:relative;overflow:hidden;border-radius:26px;background:#102b43;border:1px solid rgba(255,255,255,.78);box-shadow:0 18px 50px rgba(13,35,55,.11);transform:translateZ(0);transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s ease,border-color .4s ease}.achievement-photo-frame:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 28%,transparent 65%,rgba(0,0,0,.16));z-index:1;pointer-events:none}.achievement-photo-frame img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .55s ease}.achievement-photo-overlay{position:absolute;left:0;right:0;bottom:0;padding:25px 24px 23px;background:linear-gradient(transparent,rgba(7,25,42,.88));color:#fff;z-index:2;transform:translateY(8px);transition:transform .5s ease}.achievement-photo-overlay span{display:block;font-size:9px;font-weight:800;letter-spacing:.18em;color:#9ce7dd;margin-bottom:6px}.achievement-photo-overlay strong{font-size:clamp(16px,1.7vw,22px);letter-spacing:-.02em}.achievement-shine{position:absolute;inset:-60% auto -60% -45%;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);transform:rotate(18deg) translateX(-170%);z-index:3;pointer-events:none;transition:transform .8s ease}.achievement-photo-frame:hover{transform:translateY(-10px) rotateX(1.2deg) rotateY(-1.2deg) scale(1.012);box-shadow:0 30px 75px rgba(13,35,55,.20),0 0 0 1px rgba(228,91,82,.16);border-color:rgba(228,91,82,.32)}.achievement-photo-frame:hover img{transform:scale(1.075);filter:saturate(1.08) contrast(1.03)}.achievement-photo-frame:hover .achievement-photo-overlay{transform:translateY(0)}.achievement-photo-frame:hover .achievement-shine{transform:rotate(18deg) translateX(650%)}@keyframes achievementReveal{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}@keyframes achievementFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes achievementPulse{0%,100%{transform:scale(.9);opacity:.75}50%{transform:scale(1.15);opacity:1}}@keyframes achievementSpin{to{transform:rotate(360deg)}}@media(max-width:850px){.achievements-showcase{padding-left:18px;padding-right:18px}.achievement-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:240px}.achievement-photo-card-large{grid-row:span 1}.achievement-photo-card-wide{grid-column:span 2}.achievement-intro{align-items:flex-start}.achievement-orbit{width:82px;height:82px;flex-basis:82px}}@media(max-width:600px){.achievements-intro{padding-top:10px;flex-direction:column}.achievement-orbit{display:none}.achievement-photo-grid{grid-template-columns:1fr;grid-auto-rows:260px;gap:15px}.achievement-photo-card-large,.achievement-photo-card-wide{grid-row:auto;grid-column:auto}.achievement-photo-frame{border-radius:21px}.achievement-photo-overlay{padding:22px 19px 19px}}@media(prefers-reduced-motion:reduce){.achievement-photo-card,.achievement-orbit,.achievement-orbit:before,.achievement-orbit:after,.achievement-orbit span{animation:none}.achievement-photo-frame,.achievement-photo-frame img,.achievement-photo-overlay,.achievement-shine{transition:none}}
+/* Achievement gallery: larger previews, calmer typography and tap-to-zoom */
+.directory-hero h1{font-size:clamp(30px,3.2vw,44px)!important;line-height:1.12!important;letter-spacing:-.035em!important;font-weight:750!important}
+.achievements-intro h2{font-size:clamp(27px,3vw,40px);line-height:1.12;letter-spacing:-.035em}
+.achievement-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:370px;gap:22px}
+.achievement-photo-card-large{grid-row:span 1}.achievement-photo-card-wide{grid-column:span 2}
+.achievement-photo-frame{cursor:zoom-in}
+.achievement-photo-frame img{object-fit:contain;background:#102b43}
+.achievement-photo-overlay{padding:20px 22px 18px;transform:none;background:linear-gradient(transparent,rgba(7,25,42,.9))}
+.achievement-photo-overlay span{font-size:10px;letter-spacing:.12em}
+.achievement-photo-overlay strong{display:block;font-size:clamp(14px,1.25vw,18px);line-height:1.35;letter-spacing:-.01em;font-weight:650}
+.achievement-lightbox{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:28px;background:rgba(5,12,24,.94);backdrop-filter:blur(12px)}
+.achievement-lightbox.open{display:flex}.achievement-lightbox img{max-width:min(94vw,1500px);max-height:86vh;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 24px 90px rgba(0,0,0,.55)}
+.achievement-lightbox button{position:absolute;top:20px;right:24px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:25px;cursor:pointer}
+.achievement-lightbox button:hover{background:#0b988d}
+.achievement-lightbox .achievement-lightbox-close{top:20px;right:24px}
+.achievement-lightbox .achievement-lightbox-prev,.achievement-lightbox .achievement-lightbox-next{top:50%;right:auto;transform:translateY(-50%);width:54px;height:54px;font-size:38px;line-height:1}
+.achievement-lightbox .achievement-lightbox-prev{left:24px}
+.achievement-lightbox .achievement-lightbox-next{right:24px}
+.achievement-lightbox .achievement-lightbox-prev:hover,.achievement-lightbox .achievement-lightbox-next:hover{transform:translateY(-50%) scale(1.06)}
+.achievement-lightbox-caption{position:absolute;left:80px;right:80px;bottom:20px;text-align:center;color:#fff;font-size:14px;font-weight:650;letter-spacing:.02em;text-shadow:0 2px 12px rgba(0,0,0,.65)}
+@media(max-width:600px){.achievement-lightbox .achievement-lightbox-prev{left:8px}.achievement-lightbox .achievement-lightbox-next{right:8px}.achievement-lightbox .achievement-lightbox-prev,.achievement-lightbox .achievement-lightbox-next{width:42px;height:42px;font-size:30px}.achievement-lightbox-caption{bottom:10px;font-size:12px;left:55px;right:55px}}
+@media(max-width:850px){.achievement-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:300px}.achievement-photo-card-wide{grid-column:span 2}}
+@media(max-width:600px){.achievement-photo-grid{grid-template-columns:1fr;grid-auto-rows:320px;gap:16px}.achievement-photo-card-wide{grid-column:auto}.achievement-photo-overlay strong{font-size:15px}.directory-hero h1{font-size:30px!important}.achievement-lightbox{padding:12px}.achievement-lightbox img{max-width:96vw;max-height:82vh}}
+</style>
+<style id="cc-particles-layer">body{background:linear-gradient(135deg,#f8fbff,#eef7f7 55%,#faf7ff)!important}#cc-particles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}body>*:not(#cc-particles){position:relative;z-index:1}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/css/site-footer.css?v=cinzel-fix-20261205">
+<link rel="stylesheet" href="/css/site-navbar.css">
+</head><body class="homepage"><%- include("partials/site-navbar") %><main><section class="directory-hero"><div class="eyebrow">GCoEAGymkhana · GCOEA</div><h1><%= title %></h1><p><%= intro %></p><a class="btn-secondary btn-large" href="/">← Back to homepage</a></section><% if (page === 'achievements') { %>
+<section class="achievements-showcase">
+  <div class="achievements-intro">
+    <div>
+      <span class="eyebrow">GCOEA · CAMPUS EXCELLENCE</span>
+      <h2>Moments that deserve to be remembered.</h2>
+      <p>A visual showcase of student achievements, milestones and moments from the GCOEA community.</p>
+    </div>
+    <div class="achievement-orbit" aria-hidden="true"><span></span><i>✦</i></div>
+  </div>
+
+  <div class="achievement-photo-grid">
+    <article class="achievement-photo-card achievement-photo-card-large">
+      <div class="achievement-photo-frame"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1796358155/1stprizeskit.jpg" alt="First Prize in Skit at Youth Festival 2026" loading="lazy"><div class="achievement-photo-overlay"><span>🥇 FIRST PRIZE · YOUTH FESTIVAL 2026</span><strong>Skit — Om Purohit, Shravani Suryakar, Vedant Chaware, Payal Ingle, Advait Pimpalgaonkar &amp; Aarushi Suryawanshi</strong></div><div class="achievement-shine"></div></div>
+    </article>
+    <article class="achievement-photo-card">
+      <div class="achievement-photo-frame"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1796358157/2ndprizeonceactplay.jpg" alt="Second Prize in One Act at Youth Festival 2026" loading="lazy"><div class="achievement-photo-overlay"><span>🏅 SECOND PRIZE · YOUTH FESTIVAL 2026</span><strong>One Act — Shruti Deshmukh &amp; Shravani Suryakar</strong></div><div class="achievement-shine"></div></div>
+    </article>
+    <article class="achievement-photo-card">
+      <div class="achievement-photo-frame"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1796358150/glimpseyouth20263.jpg" alt="Glimpse of Youth Festival 2026" loading="lazy"><div class="achievement-photo-overlay"><span>YOUTH FESTIVAL 2026</span><strong>Glimpse of Youth Festival 2026</strong></div><div class="achievement-shine"></div></div>
+    </article>
+    <article class="achievement-photo-card">
+      <div class="achievement-photo-frame"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1796358151/glimpseyouth20262.jpg" alt="Glimpse of Youth Festival 2026" loading="lazy"><div class="achievement-photo-overlay"><span>YOUTH FESTIVAL 2026</span><strong>Glimpse of Youth Festival 2026</strong></div><div class="achievement-shine"></div></div>
+    </article>
+    <article class="achievement-photo-card">
+      <div class="achievement-photo-frame"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1796358153/glimpseyouth2026.jpg" alt="Glimpse of Youth Festival 2026" loading="lazy"><div class="achievement-photo-overlay"><span>YOUTH FESTIVAL 2026</span><strong>Glimpse of Youth Festival 2026</strong></div><div class="achievement-shine"></div></div>
+    </article>
+    <article class="achievement-photo-card achievement-photo-card-wide">
+      <div class="achievement-photo-frame"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792707408/a4.jpg" alt="Glimpse of Youth Festival 2025" loading="lazy"><div class="achievement-photo-overlay"><span>YOUTH FESTIVAL 2025</span><strong>Glimpse of Youth Festival 2025</strong></div><div class="achievement-shine"></div></div>
+    </article>
+    <article class="achievement-photo-card">
+      <div class="achievement-photo-frame"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792707407/a5.jpg" alt="Glimpse of Youth Festival 2025" loading="lazy"><div class="achievement-photo-overlay"><span>YOUTH FESTIVAL 2025</span><strong>Glimpse of Youth Festival 2025</strong></div><div class="achievement-shine"></div></div>
+    </article>
+    <article class="achievement-photo-card">
+      <div class="achievement-photo-frame"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792707407/a3.jpg" alt="Glimpse of Youth Festival 2025" loading="lazy"><div class="achievement-photo-overlay"><span>YOUTH FESTIVAL 2025</span><strong>Glimpse of Youth Festival 2025</strong></div><div class="achievement-shine"></div></div>
+    </article>
+    <article class="achievement-photo-card">
+      <div class="achievement-photo-frame"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792707407/a6.jpg" alt="Glimpse of Youth Festival 2025" loading="lazy"><div class="achievement-photo-overlay"><span>YOUTH FESTIVAL 2025</span><strong>Glimpse of Youth Festival 2025</strong></div><div class="achievement-shine"></div></div>
+    </article>
+    <article class="achievement-photo-card">
+      <div class="achievement-photo-frame"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792707407/a1.jpg" alt="Glimpse of Youth Festival 2025" loading="lazy"><div class="achievement-photo-overlay"><span>YOUTH FESTIVAL 2025</span><strong>Glimpse of Youth Festival 2025</strong></div><div class="achievement-shine"></div></div>
+    </article>
+    <article class="achievement-photo-card achievement-photo-card-wide">
+      <div class="achievement-photo-frame"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792707407/a2.jpg" alt="Glimpse of Youth Festival 2025" loading="lazy"><div class="achievement-photo-overlay"><span>YOUTH FESTIVAL 2025</span><strong>Glimpse of Youth Festival 2025</strong></div><div class="achievement-shine"></div></div>
+    </article>
+    <article class="achievement-photo-card">
+      <div class="achievement-photo-frame"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1796545496/achieve1.jpg" alt="Purva Pachpor, Colour Coat Holder, Youth Festival 2026–27" loading="lazy"><div class="achievement-photo-overlay"><span>YOUTH FESTIVAL 2026–27</span><strong>Purva Pachpor — Colour Coat Holder</strong></div><div class="achievement-shine"></div></div>
+    </article>
+    <article class="achievement-photo-card">
+      <div class="achievement-photo-frame"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1796545489/achieve5.jpg" alt="Purva Pachpor, Colour Coat Holder, Youth Festival 2026–27" loading="lazy"><div class="achievement-photo-overlay"><span>YOUTH FESTIVAL 2026–27</span><strong>Purva Pachpor — Colour Coat Holder</strong></div><div class="achievement-shine"></div></div>
+    </article>
+    <article class="achievement-photo-card">
+      <div class="achievement-photo-frame"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1796545487/achieve6.jpg" alt="Student achievement" loading="lazy"><div class="achievement-photo-overlay"><span>STUDENT ACHIEVEMENT</span><strong>GCOEA Student Achievement</strong></div><div class="achievement-shine"></div></div>
+    </article>
+    <article class="achievement-photo-card">
+      <div class="achievement-photo-frame"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1796545486/ahieve3.jpg" alt="Student achievement" loading="lazy"><div class="achievement-photo-overlay"><span>STUDENT ACHIEVEMENT</span><strong>GCOEA Student Achievement</strong></div><div class="achievement-shine"></div></div>
+    </article>
+    <article class="achievement-photo-card">
+      <div class="achievement-photo-frame"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1796545486/achieve4.jpg" alt="Paridhi A Jaiswal, Colour Coat Holder 2025–26, Table Tennis" loading="lazy"><div class="achievement-photo-overlay"><span>TABLE TENNIS · 2025–26</span><strong>Paridhi A. Jaiswal — Colour Coat Holder</strong></div><div class="achievement-shine"></div></div>
+    </article>
+    <article class="achievement-photo-card">
+      <div class="achievement-photo-frame"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/f_jpg/v1796464525/IMG_5133.heic" alt="Paridhi A Jaiswal, Colour Coat Holder 2026–27, Table Tennis" loading="lazy"><div class="achievement-photo-overlay"><span>TABLE TENNIS · 2026–27</span><strong>Paridhi A. Jaiswal — Colour Coat Holder</strong></div><div class="achievement-shine"></div></div>
+    </article>
+  </div>
+</section>
+<div class="achievement-lightbox" id="achievementLightbox" aria-label="Achievement photo preview" role="dialog" aria-modal="true">
+  <button type="button" class="achievement-lightbox-close" id="achievementLightboxClose" aria-label="Close image preview">×</button>
+  <button type="button" class="achievement-lightbox-prev" id="achievementLightboxPrev" aria-label="Previous image">‹</button>
+  <img id="achievementLightboxImage" alt="Expanded achievement photograph">
+  <button type="button" class="achievement-lightbox-next" id="achievementLightboxNext" aria-label="Next image">›</button>
+  <div class="achievement-lightbox-caption" id="achievementLightboxCaption"></div>
+</div>
+<script>
+(function(){
+  var frames=Array.prototype.slice.call(document.querySelectorAll('.achievement-photo-frame'));
+  var box=document.getElementById('achievementLightbox');
+  var preview=document.getElementById('achievementLightboxImage');
+  var close=document.getElementById('achievementLightboxClose');
+  var prev=document.getElementById('achievementLightboxPrev');
+  var next=document.getElementById('achievementLightboxNext');
+  var caption=document.getElementById('achievementLightboxCaption');
+  var activeIndex=0;
+  if(!box||!preview||!close||!prev||!next)return;
+  function show(index){
+    activeIndex=(index+frames.length)%frames.length;
+    var frame=frames[activeIndex],img=frame.querySelector('img'),title=frame.querySelector('.achievement-photo-overlay strong');
+    preview.src=img.currentSrc||img.src;preview.alt=img.alt||'Achievement photograph';
+    caption.textContent=(title?title.textContent:'Achievement')+'  ·  '+(activeIndex+1)+' / '+frames.length;
+    box.classList.add('open');document.body.style.overflow='hidden';
+  }
+  function hide(){box.classList.remove('open');document.body.style.overflow='';preview.removeAttribute('src');}
+  frames.forEach(function(frame,index){frame.setAttribute('tabindex','0');frame.setAttribute('role','button');frame.addEventListener('click',function(){show(index);});frame.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(index);}});});
+  close.addEventListener('click',hide);
+  prev.addEventListener('click',function(e){e.stopPropagation();show(activeIndex-1);});
+  next.addEventListener('click',function(e){e.stopPropagation();show(activeIndex+1);});
+  box.addEventListener('click',function(e){if(e.target===box)hide();});
+  document.addEventListener('keydown',function(e){if(!box.classList.contains('open'))return;if(e.key==='Escape')hide();if(e.key==='ArrowLeft')show(activeIndex-1);if(e.key==='ArrowRight')show(activeIndex+1);});
+})();
+</script>
+<% } else if (page === 'gallery') { %>
+<style>
+.gx{max-width:1260px;margin:0 auto;padding:10px 0 100px;position:relative}
+.gx:before{content:"";position:absolute;inset:-60px -8vw auto;height:560px;z-index:-1;background:radial-gradient(circle at 15% 20%,rgba(228,91,82,.14),transparent 32%),radial-gradient(circle at 85% 10%,rgba(24,101,111,.12),transparent 34%)}
+.gx-head{text-align:center;margin-bottom:38px}
+.gx-head .gx-count{display:inline-flex;gap:8px;align-items:center;padding:8px 16px;border-radius:999px;background:#fff;border:1px solid rgba(15,23,42,.08);box-shadow:0 8px 24px rgba(15,23,42,.06);font-size:11px;font-weight:800;letter-spacing:.16em;color:#e45b52}
+.gx-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;grid-auto-flow:dense;gap:16px}
+.gx-item{position:relative;margin:0;overflow:hidden;border-radius:24px;cursor:zoom-in;background:#e9edf2;box-shadow:0 14px 40px rgba(15,23,42,.12);opacity:0;transform:translateY(34px) scale(.96);animation:gxIn .8s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i)*70ms);transition:box-shadow .5s,transform .5s cubic-bezier(.16,1,.3,1)}
+.gx-item.big{grid-column:span 2;grid-row:span 2}.gx-item.wide{grid-column:span 2}.gx-item.tall{grid-row:span 2}
+.gx-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.1s cubic-bezier(.16,1,.3,1),filter .6s}
+.gx-item:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 45%,rgba(10,15,30,.82));opacity:.55;transition:opacity .5s}
+.gx-item:after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;z-index:2;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);pointer-events:none}
+.gx-item:hover{transform:translateY(-8px);box-shadow:0 30px 70px rgba(15,23,42,.28),0 0 0 3px rgba(228,91,82,.55)}
+.gx-item:hover img{transform:scale(1.1)}.gx-item:hover:before{opacity:1}.gx-item:hover:after{animation:gxShine .9s ease}
+.gx-item figcaption{position:absolute;left:20px;right:20px;bottom:18px;z-index:3;color:#fff;transform:translateY(12px);opacity:.0;transition:.5s cubic-bezier(.16,1,.3,1)}
+.gx-item:hover figcaption,.gx-item.big figcaption{transform:none;opacity:1}
+.gx-item figcaption span{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(228,91,82,.92);font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.gx-item figcaption strong{display:block;margin-top:8px;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.gx-zoom{position:absolute;top:14px;right:14px;z-index:3;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.9);color:#0f172a;font-style:normal;font-size:16px;transform:scale(.6);opacity:0;transition:.4s}
+.gx-item:hover .gx-zoom{transform:scale(1);opacity:1}
+@keyframes gxIn{to{opacity:1;transform:none}}@keyframes gxShine{to{left:150%}}
+.gx-lb{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(8,12,24,.94);backdrop-filter:blur(14px)}
+.gx-lb.open{display:flex;animation:gxFade .3s}
+.gx-lb img{max-width:90vw;max-height:84vh;border-radius:18px;box-shadow:0 30px 100px rgba(0,0,0,.6);animation:gxPop .45s cubic-bezier(.16,1,.3,1)}
+.gx-lb button{position:absolute;border:0;cursor:pointer;color:#fff;background:rgba(255,255,255,.12);width:48px;height:48px;border-radius:50%;font-size:22px;transition:.3s}
+.gx-lb button:hover{background:#e45b52;transform:scale(1.1)}
+.gx-x{top:22px;right:24px}.gx-p{left:22px;top:50%}.gx-n{right:22px;top:50%}
+.gx-cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:#fff;font-weight:700;letter-spacing:.04em}.gx-cap small{display:block;opacity:.6;font-size:11px;margin-top:4px}
+@keyframes gxFade{from{opacity:0}}@keyframes gxPop{from{opacity:0;transform:scale(.92)}}
+@media(max-width:980px){.gx-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}}
+@media(max-width:520px){.gx-grid{grid-auto-rows:170px;gap:10px}.gx-item.big,.gx-item.wide{grid-column:span 2}.gx-item figcaption{opacity:1;transform:none}.gx-item figcaption strong{font-size:14px}}
+</style>
+<section class="gx">
+  <div class="gx-head"><span class="gx-count">✦ <%= 11 %> MOMENTS CAPTURED</span></div>
+  <div class="gx-grid" id="gxGrid">
+<figure class="gx-item big rv-gx" style="--i:0" data-i="0"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792491561/hero.jpg" alt="GCOEA Campus" loading="lazy"><figcaption><span>Campus</span><strong>GCOEA Campus</strong></figcaption><i class="gx-zoom">⤢</i></figure>
+<figure class="gx-item  rv-gx" style="--i:1" data-i="1"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792727976/gl1.jpg" alt="Campus Moments" loading="lazy"><figcaption><span>Moments</span><strong>Campus Moments</strong></figcaption><i class="gx-zoom">⤢</i></figure>
+<figure class="gx-item tall rv-gx" style="--i:2" data-i="2"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792727976/gl3.jpg" alt="Cultural Spirit" loading="lazy"><figcaption><span>Culture</span><strong>Cultural Spirit</strong></figcaption><i class="gx-zoom">⤢</i></figure>
+<figure class="gx-item wide rv-gx" style="--i:3" data-i="3"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792491743/event2.jpg" alt="Event Highlights" loading="lazy"><figcaption><span>Events</span><strong>Event Highlights</strong></figcaption><i class="gx-zoom">⤢</i></figure>
+<figure class="gx-item  rv-gx" style="--i:4" data-i="4"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792727976/gl4.jpg" alt="Together We Rise" loading="lazy"><figcaption><span>Community</span><strong>Together We Rise</strong></figcaption><i class="gx-zoom">⤢</i></figure>
+<figure class="gx-item  rv-gx" style="--i:5" data-i="5"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792727975/gl2.jpg" alt="Celebrations" loading="lazy"><figcaption><span>Celebration</span><strong>Celebrations</strong></figcaption><i class="gx-zoom">⤢</i></figure>
+<figure class="gx-item tall rv-gx" style="--i:6" data-i="6"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792708653/zenith.jpg" alt="Zenith Fest" loading="lazy"><figcaption><span>Zenith</span><strong>Zenith Fest</strong></figcaption><i class="gx-zoom">⤢</i></figure>
+<figure class="gx-item  rv-gx" style="--i:7" data-i="7"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792727975/gl5.jpg" alt="Life at GCOEA" loading="lazy"><figcaption><span>Campus Life</span><strong>Life at GCOEA</strong></figcaption><i class="gx-zoom">⤢</i></figure>
+<figure class="gx-item wide rv-gx" style="--i:8" data-i="8"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792727975/gl6.jpg" alt="On Stage" loading="lazy"><figcaption><span>Talent</span><strong>On Stage</strong></figcaption><i class="gx-zoom">⤢</i></figure>
+<figure class="gx-item  rv-gx" style="--i:9" data-i="9"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792727975/gl7.jpg" alt="Unforgettable" loading="lazy"><figcaption><span>Memories</span><strong>Unforgettable</strong></figcaption><i class="gx-zoom">⤢</i></figure>
+<figure class="gx-item  rv-gx" style="--i:10" data-i="10"><img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792727975/gl8.jpg" alt="The GCOEA Spirit" loading="lazy"><figcaption><span>Spirit</span><strong>The GCOEA Spirit</strong></figcaption><i class="gx-zoom">⤢</i></figure>
+  </div>
+</section>
+<div class="gx-lb" id="gxLb"><button class="gx-x" aria-label="Close">✕</button><button class="gx-p" aria-label="Previous">‹</button><img id="gxImg" alt=""><button class="gx-n" aria-label="Next">›</button><div class="gx-cap" id="gxCap"></div></div>
+<script>
+(function(){var it=[].slice.call(document.querySelectorAll('.gx-item')),lb=document.getElementById('gxLb'),im=document.getElementById('gxImg'),cp=document.getElementById('gxCap'),c=0;
+function show(i){c=(i+it.length)%it.length;var f=it[c];im.src=f.querySelector('img').src;cp.innerHTML=f.querySelector('strong').textContent+'<small>'+(c+1)+' / '+it.length+'</small>';lb.classList.add('open');}
+function hide(){lb.classList.remove('open')}
+it.forEach(function(f,i){f.addEventListener('click',function(){show(i)})});
+lb.querySelector('.gx-x').onclick=hide;lb.querySelector('.gx-p').onclick=function(e){e.stopPropagation();show(c-1)};lb.querySelector('.gx-n').onclick=function(e){e.stopPropagation();show(c+1)};
+lb.addEventListener('click',function(e){if(e.target===lb)hide()});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')hide();if(e.key==='ArrowRight')show(c+1);if(e.key==='ArrowLeft')show(c-1)});})();
+</script>
+<% } else { %>
+<section class="directory-list"><div class="empty-state"><strong>The full gallery is being curated.</strong><br>Event albums and campus photographs will be added here as approved media becomes available.</div></section>
+<% } %></main><%- include("partials/site-footer") %><script src="/js/particles.js"></script></body></html>

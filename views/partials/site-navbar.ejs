@@ -1,0 +1,45 @@
+<% const navIsHomepage = typeof isHomepage !== "undefined" && isHomepage; const navIsKctPage = typeof isKctPage !== "undefined" && isKctPage; %>
+<header class="g-nav-header <%= navIsHomepage ? "g-nav-home" : "g-nav-inner" %> <%= navIsKctPage ? "g-nav-kct" : "" %>">
+  <div class="g-nav-wrap">
+    <nav class="g-nav-bar" aria-label="Main navigation">
+      <a class="g-nav-brand" href="/" aria-label="GCoEA Gymkhana home">
+        <span class="g-nav-logos">
+          <img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792489982/gcoea.png" alt="Government College of Engineering, Amravati">
+          <img src="https://res.cloudinary.com/tftyt9d0/image/upload/v1792492067/gymkhanalogo.png" alt="GCOEA Gymkhana">
+        </span>
+        <span class="g-nav-wordmark"><span>GCoEA</span><span class="g-nav-gymkhana">GYMKHANA</span></span>
+      </a>
+      <% if (!navIsKctPage) { %>
+      <div class="g-nav-links" id="lk">
+        <% if (navIsHomepage) { %>
+          <a href="/">Home</a>
+          <a href="/#gym">GYMKHANA</a>
+          <a href="/#councils">Our Events and Cells</a>
+          <a href="/achievements">Achievements</a>
+          <a href="/gallery">Gallery</a>
+        <% } else { %>
+          <a href="/">HOME</a>
+          <a href="/gymkhana">GYMKHANA</a>
+          <a href="/kct">GCT</a>
+          <a href="/zenith">ASG ZENITH</a>
+          <a href="/gallery">GALLERY</a>
+        <% } %>
+      </div>
+      <div class="g-nav-actions">
+        <button class="g-nav-menu" id="bm" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
+      </div>
+      <% } %>
+    </nav>
+  </div>
+</header>
+<% if (!navIsHomepage) { %><div class="g-nav-spacer" aria-hidden="true"></div><% } %>
+<script>
+(function(){
+  const toggle=document.getElementById('bm');
+  const links=document.getElementById('lk');
+  if(!toggle||!links)return;
+  toggle.addEventListener('click',function(){const open=links.classList.toggle('o');toggle.setAttribute('aria-expanded',String(open));});
+  links.addEventListener('click',function(e){if(e.target.closest('a')){links.classList.remove('o');toggle.setAttribute('aria-expanded','false');}});
+  window.addEventListener('resize',function(){if(window.innerWidth>920){links.classList.remove('o');toggle.setAttribute('aria-expanded','false');}});
+})();
+</script>

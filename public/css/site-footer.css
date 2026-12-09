@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap');
+.site-footer {
+margin-top:90px;
+padding:64px 0 0;
+background:linear-gradient(115deg,#071c1a,#0d2926 48%,#102f3b);
+color:#fff;
+position:relative;
+overflow:hidden;
+font-family:Inter,system-ui,sans-serif
+}
+.site-footer:before {
+content:"";
+position:absolute;
+left:0;
+right:0;
+top:0;
+height:1px;
+background:linear-gradient(90deg,transparent,rgba(19,184,162,.9),rgba(255,255,255,.45),rgba(255,45,85,.65),transparent)
+}
+.site-footer:after {
+content:"";
+position:absolute;
+width:520px;
+height:520px;
+border-radius:50%;
+right:-240px;
+top:-300px;
+background:rgba(19,184,162,.13);
+filter:blur(10px);
+pointer-events:none
+}
+.site-footer .wrap {
+width:min(1220px,calc(100% - 48px));
+margin:0 auto
+}
+.site-footer .footer-grid {
+position:relative;
+z-index:1;
+display:grid;
+grid-template-columns:1.5fr 1fr 1fr 1fr;
+gap:42px;
+padding-bottom:54px
+}
+.site-footer .footer-brand .logo {
+display:inline-flex;
+align-items:center;
+gap:10px;
+color:#fff;
+text-decoration:none;
+font-weight:900;
+font-size:18px;
+letter-spacing:-.04em
+}
+.site-footer .footer-brand .lg {
+display:grid;
+place-items:center;
+width:36px;
+height:36px;
+border-radius:11px;
+background:linear-gradient(135deg,#13b8a2,#7c5cff);
+color:#fff;
+font-weight:900
+}
+.site-footer .footer-brand .cp {
+color:rgba(255,255,255,.72);
+margin-top:14px;
+font-size:13px
+}
+.site-footer .footer-note {
+max-width:390px;
+color:rgba(255,255,255,.54);
+font-size:.84rem;
+line-height:1.7;
+margin-top:14px
+}
+.site-footer .footer-links {
+display:flex;
+flex-direction:column;
+align-items:flex-start;
+gap:11px
+}
+.site-footer .footer-links h4 {
+font:800 .78rem Sora,Inter,sans-serif;
+text-transform:uppercase;
+letter-spacing:.12em;
+color:#7de2d5;
+margin:0 0 8px
+}
+.site-footer .footer-links a {
+color:rgba(255,255,255,.67);
+font-size:.86rem;
+text-decoration:none;
+transition:.2s
+}
+.site-footer .footer-links a:hover {
+color:#fff;
+transform:translateX(3px)
+}
+.site-footer .footer-bottom {
+position:relative;
+z-index:1;
+border-top:1px solid rgba(255,255,255,.10);
+padding:20px 0;
+display:flex;
+justify-content:space-between;
+gap:20px;
+flex-wrap:wrap;
+color:rgba(255,255,255,.42);
+font-size:.72rem
+}
+@media(max-width:920px) {
+  .site-footer .footer-grid {
+grid-template-columns:1fr 1fr;
+gap:34px
+  }
+  .site-footer .footer-brand {
+grid-column:1/-1
+  }
+}
+@media(max-width:650px) {
+  .site-footer {
+padding-top:48px
+  }
+  .site-footer .wrap {
+width:min(100% - 32px,1220px)
+  }
+  .site-footer .footer-grid {
+grid-template-columns:1fr
+  }
+  .site-footer .footer-brand {
+grid-column:auto
+  }
+}
+/*Footer branding mirrors the shared navbar logo and wordmark. */.site-footer .footer-logo {
+display:inline-flex;
+align-items:center;
+gap:12px;
+text-decoration:none;
+color:#fff;
+}
+.site-footer .footer-logo-images {
+display:flex;
+align-items:center;
+gap:5px;
+flex:none;
+}
+.site-footer .footer-logo-images img {
+display:block;
+width:43px;
+height:49px;
+object-fit:contain;
+}
+.site-footer .footer-logo-images img+img {
+width:49px;
+height:52px;
+}
+.site-footer .footer-wordmark {
+display:flex;
+flex-direction:column;
+gap:0;
+font-family:'Cinzel',serif;
+font-weight:700;
+font-size:clamp(18px,1.55vw,25px);
+line-height:1.08;
+letter-spacing:.005em;
+color:#fff;
+text-transform:uppercase;
+white-space:nowrap;
+}
+.site-footer .footer-gymkhana {
+background:linear-gradient(100deg,#fff 0%,#e7c65b 28%,#83c5ff 55%,#fff 78%,#e7c65b 100%);
+background-size:240% 100%;
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+animation:gymkhanaWordmarkFlow 6s ease-in-out infinite;
+}
+@media(max-width:650px) {
+  .site-footer .footer-logo-images img {
+width:37px;
+height:42px
+  }
+  .site-footer .footer-logo-images img+img {
+width:42px;
+height:45px
+  }
+  .site-footer .footer-wordmark {
+font-size:18px
+  }
+}
+/*Definitive footer wordmark font fix: both lines use the loaded Cinzel family. */.site-footer .footer-brand .footer-logo .footer-wordmark,.site-footer .footer-brand .footer-logo .footer-wordmark > span,.site-footer .footer-brand .footer-logo .footer-wordmark .footer-gymkhana {
+font-family: 'Cinzel', 'Times New Roman', serif !important;
+font-synthesis: none;
+}
+/*Match the shared logo: reduce only the GCOEA line, not GYMKHANA. */.site-footer .footer-wordmark > span:first-child {
+font-size:.82em;
+line-height:1.05;
+}
