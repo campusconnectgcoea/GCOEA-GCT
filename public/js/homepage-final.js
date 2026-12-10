@@ -50,9 +50,8 @@ addEventListener('mousemove', e => { m.x = e.clientX; m.y = e.clientY; });
 addEventListener('mouseout', () => m.x = -999);
 rs();
 tick();
-/* Mobile menu, scroll progress, navbar shadow */
-$('#bm').onclick = () => $('#lk').classList.toggle('o');
-$$('#lk a').forEach(a => a.onclick = () => $('#lk').classList.remove('o'));
+/* Scroll progress and navbar shadow. The shared navbar partial owns mobile-menu
+   interaction so the menu is toggled by exactly one handler. */
 addEventListener('scroll', () => { $('#bar').style.width = scrollY / (R.scrollHeight - innerHeight) * 100 + '%'; $('header').classList.toggle('sc', scrollY > 8); }, { passive: true });
 /* Reveal on scroll + counters */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) {

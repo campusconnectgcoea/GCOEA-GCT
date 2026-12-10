@@ -26,7 +26,7 @@
         <% } %>
       </div>
       <div class="g-nav-actions">
-        <button class="g-nav-menu" id="bm" type="button" aria-label="Menu" aria-expanded="false">&#9776;</button>
+        <button class="g-nav-menu" id="bm" type="button" aria-label="Open navigation menu" aria-controls="lk" aria-expanded="false">&#9776;</button>
       </div>
       <% } %>
     </nav>
@@ -34,12 +34,36 @@
 </header>
 <% if (!navIsHomepage) { %><div class="g-nav-spacer" aria-hidden="true"></div><% } %>
 <script>
-(function(){
-  const toggle=document.getElementById('bm');
-  const links=document.getElementById('lk');
-  if(!toggle||!links)return;
-  toggle.addEventListener('click',function(){const open=links.classList.toggle('o');toggle.setAttribute('aria-expanded',String(open));});
-  links.addEventListener('click',function(e){if(e.target.closest('a')){links.classList.remove('o');toggle.setAttribute('aria-expanded','false');}});
-  window.addEventListener('resize',function(){if(window.innerWidth>920){links.classList.remove('o');toggle.setAttribute('aria-expanded','false');}});
+(function () {
+  const toggle = document.getElementById("bm");
+  const links = document.getElementById("lk");
+  if (!toggle || !links || toggle.dataset.menuReady === "true") return;
+  toggle.dataset.menuReady = "true";
+
+  function setMenuOpen(open) {
+    links.classList.toggle("o", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+  }
+
+  toggle.addEventListener("click", function () {
+    setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  links.addEventListener("click", function (event) {
+    if (event.target.closest("a")) setMenuOpen(false);
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") setMenuOpen(false);
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!toggle.contains(event.target) && !links.contains(event.target)) setMenuOpen(false);
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 920) setMenuOpen(false);
+  });
 })();
 </script>
