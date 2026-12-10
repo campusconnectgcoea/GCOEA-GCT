@@ -344,14 +344,16 @@ app.get("/kct", async (req, res) => {
       points: Number(raw[name] || 0),
       index,
     })).sort((a, b) => b.points - a.points || a.index - b.index);
-    const matches = (data.matches || [])
+    const bracketMatches = data.matches || [];
+    const matches = bracketMatches
+      .filter(m => String(m.round || '') !== 'Timed Result')
       .slice()
       .sort(
         (a, b) =>
           (a.date || "").localeCompare(b.date || "") ||
           (a.time || "").localeCompare(b.time || ""),
       );
-    res.render("kct.ejs", { points, matches, isKctPage: true });
+    res.render("kct.ejs", { points, matches, bracketMatches, isKctPage: true });
   } catch (e) {
     console.error(e);
     res.status(500).send("Unable to load KCT information.");
@@ -439,6 +441,34 @@ app.post("/api/admin/kct/matches", requireAdmin, async (req, res) => {
       .json({ success: false, message: "Unable to schedule match." });
   }
 });
+app.post("/api/admin/kct/timed-result", requireAdmin, async (req, res) => {
+  try {
+    const { gameName, category, winner, runnerUp } = req.body;
+    const allowedGames = ["Shot put", "Javelin", "100m", "Relay"];
+    if (!allowedGames.includes(String(gameName)) || !["Boys", "Girls"].includes(String(category)))
+      return res.status(400).json({ success: false, message: "Invalid timed-event result." });
+    const first = String(winner || "").trim();
+    const second = String(runnerUp || "").trim();
+    let data = await KCT.findOne();
+    if (!data) data = new KCT();
+    let result = data.matches.find(m => m.gameName === gameName && m.category === category && m.round === "Timed Result" && Number(m.matchNumber || 1) === 1);
+    if (!first && !second) {
+      if (result) data.matches = data.matches.filter(m => String(m._id) !== String(result._id));
+    } else if (!result) {
+      data.matches.push({ gameName, category, round: "Timed Result", matchNumber: 1, date: "", time: "", team1: first || "TBD", team2: second || "TBD", winner: "" });
+    } else {
+      result.team1 = first || "TBD";
+      result.team2 = second || "TBD";
+      result.winner = "";
+    }
+    await data.save();
+    res.json({ success: true, message: "Timed-event results saved." });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ success: false, message: "Unable to save timed-event results." });
+  }
+});
+
 app.post("/api/admin/kct/bracket-slot", requireAdmin, async (req, res) => {
   try {
     const { gameName, category, round, matchNumber, team1, team2 } = req.body;
