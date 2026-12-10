@@ -366,7 +366,10 @@ app.post("/api/admin/kct/point/:branch", requireAdmin, async (req, res) => {
         .json({ success: false, message: "Invalid branch." });
     let data = await KCT.findOne();
     if (!data) data = new KCT();
-    data.points.set(branch, Number(data.points.get(branch) || 0) + 1);
+    const amount = Number(req.body.amount || 1);
+    if (![0.5, 1].includes(amount))
+      return res.status(400).json({ success: false, message: "Point increment must be 0.5 or 1." });
+    data.points.set(branch, Number(data.points.get(branch) || 0) + amount);
     await data.save();
     res.json({ success: true, points: Object.fromEntries(data.points) });
   } catch (e) {
@@ -436,6 +439,40 @@ app.post("/api/admin/kct/matches", requireAdmin, async (req, res) => {
       .json({ success: false, message: "Unable to schedule match." });
   }
 });
+app.post("/api/admin/kct/bracket-slot", requireAdmin, async (req, res) => {
+  try {
+    const { gameName, category, round, matchNumber, team1, team2 } = req.body;
+    const allowedGames = ["Cricket", "Volleyball", "Football", "Basketball", "Kabaddi", "Kho kho", "Tug of war", "Badminton", "TT", "100m", "Relay", "Carrom", "Chess"];
+    const allowedRounds = ["Qualifier", "Semi-final 1", "Semi-final 2", "Final"];
+    const number = Number(matchNumber);
+    if (!allowedGames.includes(String(gameName)) || !["Boys", "Girls"].includes(String(category)) || !allowedRounds.includes(String(round)) || !Number.isInteger(number) || number < 1 || number > 3)
+      return res.status(400).json({ success: false, message: "Invalid tournament bracket slot." });
+    if ((round === "Semi-final 1" && number !== 1) || (round === "Semi-final 2" && number !== 2) || (round === "Final" && number !== 1))
+      return res.status(400).json({ success: false, message: "Invalid match number for this round." });
+    const first = String(team1 || "").trim();
+    const second = String(team2 || "").trim();
+    let data = await KCT.findOne();
+    if (!data) data = new KCT();
+    let match = data.matches.find(m => m.gameName === gameName && m.category === category && m.round === round && Number(m.matchNumber || 1) === number);
+    if (!first && !second) {
+      if (match) { data.matches = data.matches.filter(m => String(m._id) !== String(match._id)); await data.save(); }
+      return res.json({ success: true, message: "Bracket slot cleared." });
+    }
+    if (!match) {
+      data.matches.push({ gameName, category, round, matchNumber: number, date: "", time: "", team1: first || "TBD", team2: second || "TBD", winner: "" });
+    } else {
+      match.team1 = first || "TBD";
+      match.team2 = second || "TBD";
+      if (![match.team1, match.team2].includes(match.winner)) match.winner = "";
+    }
+    await data.save();
+    res.json({ success: true, message: "Tournament bracket saved." });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ success: false, message: "Unable to save bracket." });
+  }
+});
+
 app.post(
   "/api/admin/kct/matches/:id/winner",
   requireAdmin,
